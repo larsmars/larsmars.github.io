@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktteam foredrag</title>
+<style>
+/* VOICE occasion: a 15-minute talk, playful but calm, few words on screen
+   IDEA a stage show in NHN greens: each slide is one scene that builds itself as the speaker talks
+   PICTURE one large animated figure per scene: line vs loop, team orbit, timeline, nested frames, staircase
+   COLOUR template palette: ground #002820, mint #C3F1DA, bright #7BEFB2, green #00A67E, cream #F0EADC
+   TYPE Arial, as in the Son Spa template: regular titles, bold statements
+   LAYOUT full-viewport slides in a sideways snap scroller, control bar at the foot; stacks on phones */
+:root{color-scheme:dark;--bg:#002820;--ink:#002820;--teal:#7BEFB2;--green:#00A67E;--bright:#7BEFB2;--mint:#C3F1DA;--grey:#9FB8B0;--tint:#0E3A31;--slate:#C3F1DA;--white:#fff;--cream:#F0EADC}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--white);font:16px/1.45 Arial,Helvetica,sans-serif;overflow:hidden}
+.deck{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(20px,5vh,64px) clamp(16px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,32px);background:var(--bg);color:var(--white);position:relative}
+.dark{background:var(--ink);color:var(--white)}
+.green{background:var(--bg);color:var(--white)}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,76px)}
+h2{font-size:clamp(30px,4vw,58px);font-weight:400}
+.kick{font-size:clamp(13px,1.1vw,16px);font-weight:700;color:var(--bright);letter-spacing:.06em;margin:0}
+.big{font-size:clamp(22px,2.6vw,38px);line-height:1.2;font-weight:600;margin:0;text-wrap:balance}
+.mid{font-size:clamp(18px,1.85vw,27px);line-height:1.3;margin:0}
+.muted{color:var(--grey)}
+.a{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:0s}
+.on .a{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.fig{position:relative;width:100%;flex:1 1 auto;min-height:260px;max-height:62vh}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Arial,Helvetica,sans-serif}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease;transition-delay:0s}
+.on .draw{stroke-dashoffset:0;transition-delay:var(--d,0s)}
+.pop{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.on .pop{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.measure .pop{transform:none!important;transition:none!important}
+.morph .qi.pop{transform:none}
+.morphc{position:fixed;border-radius:50%;z-index:10;pointer-events:none}
+.pop1{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.a1{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on.s1 .a1{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.on.s1 .pop1{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.draw1{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease}
+.on.s1 .draw1{stroke-dashoffset:0;transition-delay:var(--d,0s)}
+.hint{position:absolute;right:clamp(16px,3vw,40px);bottom:18px;font-size:14px;color:var(--grey);opacity:0;transition:opacity .6s 2.5s}
+.on:not(.s1) .hint{opacity:1}
+/* 1 title */
+@property --k{syntax:'<number>';inherits:true;initial-value:1}
+.orbs{--k:1;transition:--k .45s ease}
+.on.s1 .orbs{--k:.06}
+.orbs span{position:absolute;border-radius:50%;animation:d1 11s ease-in-out infinite;transition:right .45s cubic-bezier(.4,0,.2,1.2),top .45s cubic-bezier(.4,0,.2,1.2)}
+.on.s1 .orbs .o1{right:calc(22% + -14.65vmin)!important;top:calc(42% + -2.17vmin)!important}
+.on.s1 .orbs .o2{right:calc(22% + -0.15vmin)!important;top:calc(42% + -15.04vmin)!important}
+.on.s1 .orbs .o3{right:calc(22% + -11.11vmin)!important;top:calc(42% + -13.05vmin)!important}
+.orbs span:nth-child(2){animation:d2 13s ease-in-out infinite}
+.orbs span:nth-child(3){animation:d3 9s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0) scale(calc(1 + var(--k)*0.0))}25%{transform:translate(calc(var(--k)*-4vmin),calc(var(--k)*3vmin)) scale(calc(1 + var(--k)*0.06))}50%{transform:translate(calc(var(--k)*-1vmin),calc(var(--k)*-5vmin)) scale(calc(1 + var(--k)*-0.04))}75%{transform:translate(calc(var(--k)*3vmin),calc(var(--k)*-2vmin)) scale(calc(1 + var(--k)*0.04))}}
+@keyframes d2{0%,100%{transform:translate(0,0) scale(calc(1 + var(--k)*0.0))}30%{transform:translate(calc(var(--k)*3vmin),calc(var(--k)*-4vmin)) scale(calc(1 + var(--k)*0.08))}60%{transform:translate(calc(var(--k)*-4vmin),calc(var(--k)*-1vmin)) scale(calc(1 + var(--k)*-0.06))}85%{transform:translate(calc(var(--k)*-1vmin),calc(var(--k)*4vmin)) scale(calc(1 + var(--k)*0.03))}}
+@keyframes d3{0%,100%{transform:translate(0,0) scale(calc(1 + var(--k)*0.0))}35%{transform:translate(calc(var(--k)*-5vmin),calc(var(--k)*-3vmin)) scale(calc(1 + var(--k)*0.1))}70%{transform:translate(calc(var(--k)*2vmin),calc(var(--k)*4vmin)) scale(calc(1 + var(--k)*-0.08))}}
+@media(prefers-reduced-motion:reduce){.orbs span,.orbs span::after{animation:none}}
+.title .sub{max-width:44ch;color:var(--mint)}
+/* 2 question */
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.qm{width:clamp(140px,22vw,300px);aspect-ratio:1;border-radius:50%;background:var(--bright);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:clamp(90px,14vw,200px);position:relative}
+.qm::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--bright);opacity:0}
+.on .qm::after{animation:ring 2.4s ease-out 1s infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.qi{background:var(--tint);border-radius:24px;padding:clamp(20px,2.6vw,40px);display:flex;flex-direction:column;gap:clamp(16px,3vh,28px);min-height:clamp(200px,34vh,330px)}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}.qi{min-height:0}}
+.tt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:center;flex:1 1 auto}
+.tt-fig{min-height:300px;max-height:60vh;height:100%}
+.tt-list{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.tti{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:12px 14px;border-radius:16px;transition:background .5s,opacity .5s}
+.tti b{display:block;font-size:clamp(20px,2vw,30px)}
+.tti span:not(.sw){display:block;color:var(--mint);font-size:clamp(16px,1.5vw,21px);line-height:1.3;margin-top:4px}
+.sw{width:22px;height:22px;border-radius:6px;margin-top:6px}
+.types.cyc .tti{opacity:.4}.types.cyc .tti.hl{opacity:1;background:var(--tint)}
+.tk{transition:opacity .5s}.types.cyc .tk{opacity:.22}.types.cyc .tk.hl{opacity:1}
+@media(max-width:700px){.tt{grid-template-columns:minmax(0,1fr)}}
+.endslide{padding:0}
+.endslide canvas{position:absolute;inset:0;width:100%;height:100%}
+.endtxt{transition:transform .45s ease,opacity .45s ease,filter .45s ease}
+.endslide.s1 .endtxt{opacity:0;transition:none}
+@keyframes swirl{0%{transform:none;opacity:1;filter:none}35%{transform:translateX(8vw) rotate(-120deg) scale(.85);opacity:1}100%{transform:translateX(28vw) rotate(-1080deg) scale(0);opacity:0;filter:blur(6px)}}
+@media(max-width:700px){@keyframes swirl{0%{transform:none}100%{transform:translateY(10vh) rotate(-1080deg) scale(0);opacity:0}}}
+.black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:20}
+.black.on{opacity:1;pointer-events:auto}
+.endtxt{position:relative;z-index:1;padding:0 clamp(16px,6vw,96px);display:flex;flex-direction:column;gap:12px;max-width:45%}
+@media(max-width:700px){.endtxt{max-width:none;margin-top:10vh}}
+/* 4 order vs goal */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,2vw,28px);align-items:stretch}
+.card{border-radius:22px;padding:clamp(18px,2.6vw,40px);display:flex;flex-direction:column;gap:14px}
+.lab{font-size:clamp(13px,1.1vw,16px);font-weight:700;letter-spacing:.08em}
+.quote{font-size:clamp(22px,2.6vw,38px);line-height:1.2;font-style:italic;margin:0}
+.c-grey{background:var(--tint);color:var(--mint)}
+.c-teal{background:var(--bright);color:var(--ink)}
+.c-mint{background:var(--mint);color:var(--ink)}
+.vs .old .quote{color:var(--mint)}
+.frm{--kw:clamp(200px,23vw,380px);--fp:clamp(18px,2.6vw,48px);--rp:clamp(16px,2vw,30px);display:flex;flex-direction:column;gap:clamp(18px,4vh,40px);border:3px dashed rgba(240,234,220,.5);border-radius:28px;padding:var(--fp);background:rgba(240,234,220,.04)}
+.zone{display:grid;grid-template-columns:calc(var(--kw) + var(--rp)) minmax(0,1fr);gap:clamp(14px,2vw,32px);align-items:center}
+.hr-room.zone{grid-template-columns:var(--kw) minmax(0,1fr);background:var(--bright);border-radius:22px;padding:clamp(22px,5vh,56px) var(--rp)}
+.zh{display:flex;flex-direction:column;gap:6px}
+.key{font-size:clamp(30px,3.3vw,52px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.zsub{font-size:clamp(16px,1.45vw,24px);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid rgba(240,234,220,.6);color:var(--cream);border-radius:99px;padding:7px 15px;font-weight:700;font-size:clamp(15px,1.45vw,22px)}
+.grow{opacity:0;transform:scale(.6);transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.3,.4,1)}
+.on .grow{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.hr-grid{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start;gap:clamp(14px,3.4vh,34px) clamp(28px,4vw,72px)}
+.hr-it{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:700;font-size:clamp(16px,1.65vw,26px);line-height:1.2}
+.hr-it i{flex:none;width:1.4em;height:1.4em;border-radius:50%;background:var(--ink);color:var(--bright);font-style:normal;display:grid;place-items:center;font-size:.75em}
+@media(max-width:900px){.zone,.hr-room.zone{grid-template-columns:minmax(0,1fr)}.hr-grid{grid-template-columns:minmax(0,1fr)}}
+.flip1{opacity:0;transform:perspective(900px) rotateY(80deg) scale(.9);transition:opacity .5s ease,transform .9s cubic-bezier(.2,1.2,.4,1)}
+.on.s1 .flip1{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.a2{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on.s2 .a2{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.flip2{opacity:0;transform:perspective(900px) rotateY(80deg) scale(.9);transition:opacity .5s ease,transform .9s cubic-bezier(.2,1.2,.4,1)}
+.on.s2 .flip2{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.on.s2 .vs .old{opacity:.5;transition-delay:0s}
+
+.arr{align-self:center;font-size:clamp(36px,4vw,60px);color:var(--teal);font-weight:700}
+/* grids */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.word{font-size:clamp(26px,2.8vw,42px);font-weight:700;margin:0}
+.dotc{width:28px;height:28px;border-radius:50%}
+/* 7 timeline */
+.tl{display:grid;grid-template-columns:clamp(110px,14vw,190px) minmax(0,1fr);row-gap:clamp(14px,3vh,30px);align-items:center}
+.track{position:relative;height:56px}
+.steps{display:flex;justify-content:space-between;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--grey);transform:scaleX(0);transform-origin:left;transition:transform 1.4s ease}
+.on .steps::before{transform:none}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:clamp(13px,1.3vw,18px)}
+.st i{width:18px;height:18px;border-radius:50%;background:var(--grey);order:2}
+.st.key i{background:var(--bright)}
+.bar{position:absolute;left:0;top:6px;height:44px;border-radius:12px;display:flex;align-items:center;padding:0 16px;font-weight:600;white-space:nowrap;overflow:hidden;width:0;transition:width 1.6s cubic-bezier(.3,.7,.2,1)}
+.p1{background:var(--tint);border:2px solid var(--grey);color:var(--slate)}
+.on .p1{width:40%;transition-delay:.8s}
+.p2{background:var(--bright);color:var(--ink);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.on .p2{width:100%;transition-delay:2s}
+.stop{position:absolute;left:calc(40% + 14px);top:14px;color:var(--grey);font-style:italic;font-size:clamp(14px,1.4vw,19px)}
+.answer{background:var(--mint);color:var(--ink);border-radius:20px;padding:clamp(16px,2vw,28px) clamp(18px,2.4vw,36px)}
+/* 8 frames */
+.frame{border:3px dashed var(--grey);border-radius:26px;background:var(--tint);padding:clamp(16px,2.4vw,34px);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+.inner{background:var(--bright);color:var(--ink);border-radius:20px;padding:clamp(18px,2.6vw,40px);margin-inline:auto;width:min(100%,860px);transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1) .9s,opacity .6s ease .9s}
+.on .inner{transform:none;opacity:1}
+.hz{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:clamp(18px,3vw,48px);align-items:center;flex:1 1 auto}
+.hz-txt{display:flex;flex-direction:column;gap:clamp(22px,5vh,48px)}
+.hz-txt .lab{margin:0 0 6px}.hz-txt .big,.hz-txt .mid{margin:0}
+.hz-fig{min-height:320px;max-height:68vh;height:100%}
+@media(max-width:700px){.hz{grid-template-columns:minmax(0,1fr)}}
+/* 9 rooms */
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,14vw,200px) minmax(0,1fr);align-items:stretch}
+.room{border-radius:24px;padding:clamp(20px,3vw,44px);min-height:clamp(170px,30vh,300px);display:flex;flex-direction:column;gap:12px}
+.mid2{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 18px}
+.mid2 strong{font-size:clamp(16px,1.5vw,21px);color:var(--mint);white-space:nowrap}
+.trap{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:rgba(0,40,32,.1);border-radius:14px;padding:12px 14px;font-size:clamp(16px,1.5vw,21px);line-height:1.35}
+.trap i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-style:normal;font-weight:700}
+.rail{width:100%;height:4px;background:var(--white);position:relative;border-radius:2px}
+.rail::before,.rail::after{content:"";position:absolute;top:-8px;border:10px solid transparent}
+.rail::before{left:-12px;border-right-color:var(--white)}
+.rail::after{right:-12px;border-left-color:var(--white)}
+.tok{position:absolute;top:-9px;left:0;width:22px;height:22px;border-radius:50%;background:var(--green)}
+.on .tok{animation:shuttle 2.6s ease-in-out infinite alternate}
+@keyframes shuttle{to{left:calc(100% - 22px)}}
+.aka{align-self:flex-start;background:var(--ink);color:var(--bright);border-radius:999px;padding:4px 14px;font-size:clamp(13px,1.2vw,17px);font-weight:700;margin-top:-4px}
+/* 10 stairs */
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end;height:clamp(260px,46vh,440px)}
+.stairs .wrap{height:100%;display:flex;align-items:flex-end;overflow:hidden}
+.step{width:100%;height:100%;border-radius:22px 22px 0 0;padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;gap:10px;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.3,1)}
+.on.s1 .step.k1,.on.s2 .step.k2,.on.s3 .step.k3{transform:none}
+.a4{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on.s4 .a4{opacity:1;transform:none}
+.step h3{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.1}
+/* 11 */
+.stamp{display:inline-block;font-weight:700;color:var(--teal);transform:rotate(-6deg) scale(2);opacity:0;transition:all .5s cubic-bezier(.3,1.6,.5,1) .4s}
+.on .stamp{transform:rotate(-6deg);opacity:1}
+/* 12 AI */
+.dots{display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(4px,.8vw,10px);max-width:900px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--slate);opacity:.5}
+.on .dots i{animation:wave 3s ease-in-out infinite;animation-delay:var(--w)}
+@keyframes wave{40%{background:var(--bright);opacity:1;transform:scale(1.15)}80%{background:var(--slate);opacity:.5;transform:none}}
+/* 13 */
+.take{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:center}
+.num{width:clamp(60px,7vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:clamp(30px,3.4vw,52px)}
+.pill{border-radius:20px;padding:clamp(14px,2vh,26px) clamp(18px,2.4vw,34px);font-size:clamp(22px,2.6vw,40px);font-weight:700}
+/* 6 particle cloud */
+.cloudslide{padding:0;justify-content:stretch}
+#cloudbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cl{position:relative;z-index:1;display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);height:100%}
+.cl-txt{display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,30px);padding:clamp(20px,5vh,64px) 0 clamp(20px,5vh,64px) clamp(16px,6vw,96px);position:relative;z-index:1}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.it.act{opacity:1;transform:none}
+.it b{display:block;font-size:clamp(22px,2.4vw,36px);font-weight:700;color:var(--white);line-height:1.1}
+.it span{display:block;color:var(--mint);font-size:clamp(16px,1.6vw,22px);margin-top:6px}
+.bx{width:24px;height:24px;border:3px solid var(--grey);border-radius:6px;margin-top:6px;transition:border-color .6s,background .6s}
+.it.act .bx{border-color:var(--bright);box-shadow:0 0 14px rgba(123,239,178,.5)}
+.cl-fig{position:relative;min-height:320px}
+.cl-fig canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(340px,1fr)}.cl-txt{padding:24px 16px 0}}
+/* bar */
+.ctl{position:fixed;right:14px;bottom:14px;z-index:6;display:flex;transition:opacity .6s ease}
+.ctl #prev,.ctl #next,.ctl .cnt,.ctl .prog,.ctl #nb{display:none}
+body.idle .ctl{opacity:0;pointer-events:none}
+:fullscreen .ctl,body.isfs .ctl{display:none}
+.ctl #fs{width:44px;padding:0;font-size:20px;background:rgba(0,28,22,.6);opacity:.7}
+.ctl #fs:hover{opacity:1}
+.ctl button{height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid #2e4d45;background:transparent;color:var(--mint);font:600 15px Arial,Helvetica,sans-serif;cursor:pointer}
+.ctl button:hover{background:#0b3b31}
+.ctl button:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.ctl button[aria-pressed=true]{background:var(--bright);color:var(--ink)}
+.prog{flex:1;height:4px;background:#173c34;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--bright);width:0;transition:width .5s ease}
+.cnt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.pgnum{position:fixed;left:clamp(16px,2.2vw,32px);bottom:clamp(12px,2vh,22px);z-index:4;font:600 clamp(13px,1.1vw,16px) Arial,Helvetica,sans-serif;color:var(--grey);font-variant-numeric:tabular-nums;letter-spacing:.04em;transition:opacity .4s}
+.pgnum.off{opacity:0}
+.notes{position:absolute;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#0b3b31;color:var(--white);padding:18px max(16px,6vw);font-size:clamp(16px,1.5vw,20px);line-height:1.5;display:none;z-index:5}
+.notes.show{display:block}
+.notes b{color:var(--bright)}
+@media(max-width:700px){
+ .q,.vs,.rooms{grid-template-columns:minmax(0,1fr)}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .arr{justify-self:center}
+ .arr.a,.on .arr.a,.arr.a1,.on.s1 .arr.a1,.arr.a2,.on.s2 .arr.a2{transform:rotate(90deg)}
+ .mid2{padding:14px 0}
+ .slide{justify-content:flex-start}
+ .hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .a,.pop,.inner{opacity:1;transform:none}.draw{stroke-dashoffset:0}.step{transform:none}.p1{width:40%}.p2{width:100%}.steps::before{transform:none}.stamp{opacity:1;transform:rotate(-6deg)}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="0" aria-label="Foredrag">
+
+<section class="slide green title" data-n="(Ca. 30 sek.) Velkommen. De neste femten minuttene handler om hvordan vi kan organisere oss rundt nye produkter og tjenester. Målet er ikke å presentere en ferdig modell, men å gi oss et felles faglig utgangspunkt: hva som kjennetegner et tverrfaglig produktteam, og hvilket ansvar og handlingsrom et slikt team har over tid. (Ved neste klikk flyr de tre kulene over og blir til de tre spørsmålene.)">
+ <div class="orbs hide-s" aria-hidden="true">
+  <span class="o1" style="right:12%;top:12%;width:22vmin;height:22vmin;background:var(--green)"></span>
+  <span class="o2" style="right:5%;top:38%;width:17vmin;height:17vmin;background:var(--bright);animation-delay:-3s"></span>
+  <span class="o3" style="right:20%;top:55%;width:11vmin;height:11vmin;background:var(--mint);animation-delay:-6s"></span>
+ </div>
+ <p class="kick a" style="position:relative">TIRSDAG 8. DESEMBER</p>
+ <h1 class="a" style="max-width:15ch;position:relative">Hvordan organiserer vi oss rundt nye produkter og tjenester?</h1>
+ <p class="mid sub a" style="--d:.5s;position:relative">Et felles faglig utgangspunkt: hva kjennetegner tverrfaglige produktteam, og hvilket ansvar og handlingsrom har de over tid?</p>
+</section>
+
+<section class="slide dark" data-n="(Ca. 1 min.) Foredraget skal gi oss et felles faglig utgangspunkt, og det bygger på tre spørsmål. Hva kjennetegner et produktteam? Hvilket ansvar har et slikt team? Og hvilket handlingsrom har det, altså hva bestemmer teamet selv, og hva bestemmes utenfor? Til slutt oppsummerer jeg med tre ting å ta med seg.">
+ <h2 class="a">Tre spørsmål i dag</h2>
+ <div class="qs">
+  <div class="qi pop" style="--d:.4s"><span class="num" style="background:var(--bright);color:var(--ink)">1</span><p class="big">Hva kjennetegner et produktteam?</p></div>
+  <div class="qi pop" style="--d:.9s"><span class="num" style="background:var(--green);color:var(--white)">2</span><p class="big">Hvilket ansvar har det, over tid?</p></div>
+  <div class="qi pop" style="--d:1.4s"><span class="num" style="background:var(--cream);color:var(--ink)">3</span><p class="big">Hvilket handlingsrom har det?</p></div>
+ </div>
+</section>
+
+<section class="slide" data-steps="1" data-n="(Ca. 1,5 min.) Grovt sagt finnes det to måter å jobbe på. Øverst tradisjonell utvikling. Den finnes i to former: prosjektteamet, som er midlertidig, og utviklingsteamet, som er fast. Begge får ferdig definerte bestillinger og leverer det andre har bestemt: bestilling, krav og analyse, utvikling og test, og så overlevering. Teamet eier oppgaven, og det blir mange overleveringer underveis. (Klikk) Produktteamet er et varig team med mål og ansvar. Det starter med et mål, forstår problemet, leverer, og måler og lærer. Og så går det tilbake til å forstå mer. Teamet eier resultatet, og det blir få overleveringer. Den viktigste forskjellen er eierskap: bare produktteamet eier resultatet, fra problemforståelse til målt effekt.">
+ <h2 class="a">To måter å jobbe på</h2>
+ <span class="hint">Klikk for produktteam →</span>
+ <div class="fig"><svg viewBox="-2 -2 1204 526" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tradisjonell utvikling: bestilling, krav og analyse, utvikling og test, overlevering. Produktteam: mål, forstå, levere, måle og lære, med sløyfe tilbake til forstå.">
+  <g class="pop" style="--d:.2s"><rect x="0" y="0" width="1200" height="196" rx="22" fill="#0E3A31"/></g>
+  <g class="pop" style="--d:.3s"><text x="30" y="56" font-size="30" font-weight="700" fill="#ffffff">Tradisjonell utvikling</text><text x="370" y="56" font-size="20" fill="#9FB8B0">Prosjektteam eller utviklingsteam</text></g>
+  <g font-size="21" font-weight="700" text-anchor="middle">
+   <g class="pop" style="--d:0.5s" fill="#ffffff"><rect x="30" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="119.0" y="129">Bestilling</text></g>
+   <g class="pop" style="--d:0.75s" fill="#ffffff"><rect x="246" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="335.0" y="129">Krav og analyse</text></g>
+   <g class="pop" style="--d:1.0s" fill="#ffffff"><rect x="462" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="551.0" y="116">Utvikling</text><text x="551.0" y="142">og test</text></g>
+   <g class="pop" style="--d:1.25s" fill="#ffffff"><rect x="678" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="767.0" y="129">Overlevering</text></g>
+  </g>
+  <g class="pop" style="--d:0.65s"><line x1="214" y1="122" x2="232" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M228,115 L238,122 L228,129Z" fill="#9FB8B0"/></g><g class="pop" style="--d:0.90s"><line x1="430" y1="122" x2="448" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M444,115 L454,122 L444,129Z" fill="#9FB8B0"/></g><g class="pop" style="--d:1.15s"><line x1="646" y1="122" x2="664" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M660,115 L670,122 L660,129Z" fill="#9FB8B0"/></g>
+  <g class="pop" style="--d:1.6s"><text x="905" y="118" font-size="34" font-weight="800" fill="#F0EADC">Eier oppgaven</text><text x="905" y="150" font-size="20" fill="#9FB8B0">Mange overleveringer</text></g>
+
+  <g class="pop1" style="--d:.05s"><rect x="0" y="226" width="1200" height="290" rx="22" fill="rgba(123,239,178,.12)" stroke="#7BEFB2" stroke-width="2"/></g>
+  <g class="pop1" style="--d:.15s"><text x="30" y="282" font-size="30" font-weight="700" fill="#7BEFB2">Produktteam</text><text x="232" y="282" font-size="20" fill="#C3F1DA">Varig team med mål og ansvar</text></g>
+  <g font-size="21" font-weight="700" text-anchor="middle">
+   <g class="pop1" style="--d:0.3s" fill="#002820"><rect x="30" y="336" width="178" height="72" rx="14" fill="#7BEFB2"/><text x="119.0" y="379">Mål</text></g>
+   <g class="pop1" style="--d:0.5s" fill="#ffffff"><rect x="246" y="336" width="178" height="72" rx="14" fill="#00A67E"/><text x="335.0" y="379">Forstå</text></g>
+   <g class="pop1" style="--d:0.7s" fill="#ffffff"><rect x="462" y="336" width="178" height="72" rx="14" fill="#00A67E"/><text x="551.0" y="379">Levere</text></g>
+   <g class="pop1" style="--d:0.9s" fill="#ffffff"><rect x="678" y="336" width="178" height="72" rx="14" fill="#00A67E"/><text x="767.0" y="379">Måle og lære</text></g>
+  </g>
+  <g class="pop1" style="--d:0.40s"><line x1="214" y1="372" x2="232" y2="372" stroke="#7BEFB2" stroke-width="3"/><path d="M228,365 L238,372 L228,379Z" fill="#7BEFB2"/></g><g class="pop1" style="--d:0.65s"><line x1="430" y1="372" x2="448" y2="372" stroke="#7BEFB2" stroke-width="3"/><path d="M444,365 L454,372 L444,379Z" fill="#7BEFB2"/></g><g class="pop1" style="--d:0.90s"><line x1="646" y1="372" x2="664" y2="372" stroke="#7BEFB2" stroke-width="3"/><path d="M660,365 L670,372 L660,379Z" fill="#7BEFB2"/></g>
+  <path d="M767.0,410 V464 H335.0 V422" fill="none" stroke="#7BEFB2" stroke-width="3" stroke-dasharray="1" pathLength="1" class="draw1" style="--d:1.1s"/>
+  <path d="M327.0,424 L335.0,412 L343.0,424Z" fill="#7BEFB2" class="pop1" style="--d:1.6s"/>
+  <circle r="9" fill="#F0EADC" stroke="#002820" stroke-width="3" class="pop1" style="--d:1.8s"><animateMotion dur="5s" repeatCount="indefinite" path="M335.0,418 H767.0 V464 H335.0 Z"/></circle>
+  <g class="pop1" style="--d:1.3s"><text x="905" y="366" font-size="34" font-weight="800" fill="#7BEFB2">Eier resultatet</text><text x="905" y="398" font-size="20" fill="#C3F1DA">Få overleveringer</text></g>
+ </svg></div>
+ <p class="big a1" style="--d:2.2s;font-weight:400"><b style="color:var(--bright)">Den viktigste forskjellen er eierskap:</b> bare produktteamet eier resultatet, fra problemforståelse til målt effekt.</p>
+</section>
+
+<section class="slide" data-steps="2" data-n="(Ca. 1,5 min.) (Klikk) Her er kanskje den viktigste forskjellen. Til venstre en bestilling: noen har allerede bestemt løsningen, og teamet skal levere den. (Klikk) Så et mål: teamet får et problem å løse og finner selv ut hvordan. Med et mål kan det beste svaret være å ikke bygge noe nytt i det hele tatt. Kanskje holder det å endre noe som finnes. Den muligheten forsvinner når løsningen er bestilt på forhånd.">
+ <h2 class="a">Bestilling eller mål?</h2>
+ <div class="vs">
+  <div class="card c-grey old a1" style="--d:0s"><span class="lab">BESTILLING</span><p class="quote">«Lag en ny nettside med 15 funksjoner innen juni.»</p></div>
+  <div class="arr a2" style="--d:0s" aria-hidden="true">→</div>
+  <div class="card c-teal flip2" style="--d:.35s"><span class="lab">MÅL</span><p class="quote" style="font-weight:600">«Reduser feilbestillinger av sykehustransporter med 30&nbsp;%.»</p></div>
+ </div>
+ <p class="big a2" style="--d:1.6s">Med et mål kan svaret også være: <span style="color:var(--teal);font-weight:700">ikke bygg noe nytt.</span></p>
+</section>
+
+<section class="slide" data-n="(Ca. 1 min.) Så hva er et produktteam? Kort sagt: et team som eier et problemområde over tid, og som har ansvar og handlingsrom til å løse det. Tre ord er verdt å huske. Tverrfaglig: alle kompetansene som trengs, sitter i samme team. Varig: teamet oppløses ikke når noe er levert. Og eierskap: teamet eier problemet, ikke bare en liste med oppgaver.">
+ <h2 class="a">Hva er et produktteam?</h2>
+ <p class="big a" style="--d:.4s;max-width:34ch">Et team som eier et problemområde over tid, og har ansvar og handlingsrom til å løse det.</p>
+ <div class="three">
+  <div class="card c-mint a" style="--d:1s"><span class="dotc" style="background:var(--green)"></span><p class="word">Tverrfaglig</p><p class="mid">Alle som trengs, i samme team</p></div>
+  <div class="card c-teal a" style="--d:1.3s"><span class="dotc" style="background:var(--ink)"></span><p class="word">Varig</p><p class="mid">Teamet oppløses ikke når noe er levert</p></div>
+  <div class="card c-mint a" style="--d:1.6s"><span class="dotc" style="background:var(--green)"></span><p class="word">Eierskap</p><p class="mid">Til problemet, ikke bare oppgavene</p></div>
+ </div>
+</section>
+
+<section class="slide dark cloudslide" data-steps="2" data-n="(Ca. 1 min.) Hvem sitter i et slikt team? (Klikk) Se hvordan prikkene samler seg: typisk en produktleder som eier retningen og prioriteringene, en teknisk leder, utviklere, en designer og gjerne noen med data- og AI-kompetanse. Det som binder dem sammen, er et felles mål i midten, ikke en felles oppgaveliste. (Klikk) Så kommer ringen rundt teamet: fagfolk, brukere, drift og plattform. Teamet trenger ikke kunne alt selv, men det må ha tilgang til dem som kan.">
+ <canvas id="cloudbg" aria-hidden="true"></canvas>
+ <div class="cl">
+  <div class="cl-txt">
+   <h2 class="a" style="color:var(--white)">Hvem er med?</h2>
+   <div class="it" id="it1"><span class="bx"></span><div><b>Teamet</b><span>Tverrfaglig, samlet rundt ett felles mål (innerst)</span></div></div>
+   <div class="it" id="it2"><span class="bx" style="border-color:var(--cream)"></span><div><b>Rundt teamet</b><span>Fagfolk, brukere, drift og plattform (ytre ring)</span></div></div>
+  </div>
+  <div class="cl-fig"><canvas id="cloud" aria-label="Partikkelsky: rollene i teamet samler seg rundt et felles mål, med fagfolk, brukere, drift og plattform i en ytre ring"></canvas></div>
+ </div>
+</section>
+
+<section class="slide" data-n="(Ca. 1,5 min.) Her ser vi forskjellen i tid. Et prosjekt er med fra idé til lansering, og så skjer det en overlevering. Men det meste av livet til en løsning kommer etter lansering: drift, forbedringer og ny innsikt fra brukerne. Produktteamet er med hele veien, og det er der også når løsningen må endres. Det er svaret på spørsmål nummer to: ansvaret varer over tid.">
+ <h2 class="a">Ansvar over tid</h2>
+ <div class="tl">
+  <span></span>
+  <div class="steps a" style="--d:.2s">
+   <span class="st"><i></i>Idé</span><span class="st"><i></i>Utvikling</span><span class="st key"><i></i>Lansering</span><span class="st"><i></i>Drift</span><span class="st"><i></i>Forbedring</span><span class="st"><i></i>Innsikt</span>
+  </div>
+  <strong class="mid muted">Prosjekt</strong>
+  <div class="track"><div class="bar p1">fra idé til lansering</div><span class="stop a" style="--d:2.2s">overlevering</span></div>
+  <strong class="mid" style="color:var(--teal)">Produktteam</strong>
+  <div class="track"><div class="bar p2">eier hele veien</div></div>
+ </div>
+ <div class="answer a" style="--d:3.6s"><p class="big" style="font-weight:700">Produktteamet eier løsningen hele veien, også når den må endres.</p></div>
+</section>
+
+<section class="slide" id="hrs" data-n="(Ca. 1,5 min.) Autonomi betyr ikke at teamet kan gjøre hva det vil. Ledelsen setter rammene: strategi, mål, budsjett, sikkerhet og arkitekturprinsipper. Inne i rammen ligger teamets handlingsrom: hvordan problemet løses, hva som gjøres først, den tekniske løsningen og arbeidsformen. Om teamet bruker Scrum eller Kanban, er teamets valg. Kort sagt: ledelsen bestemmer hva og hvorfor, teamet bestemmer hvordan. Med større ansvar følger også større beslutningsrett.">
+ <h2 class="a">Handlingsrom innenfor rammer</h2>
+ <div class="frm a" style="--d:.3s">
+  <div class="zone">
+   <div class="zh"><span class="key" style="color:var(--cream)">Hva og hvorfor</span><span class="zsub" style="color:var(--mint)">Ledelsen setter rammene</span></div>
+   <div class="chips">
+    <span class="chip a" style="--d:.8s">Strategi</span><span class="chip a" style="--d:.95s">Mål</span><span class="chip a" style="--d:1.1s">Budsjett</span><span class="chip a" style="--d:1.25s">Sikkerhet</span><span class="chip a" style="--d:1.4s">Arkitekturprinsipper</span>
+   </div>
+  </div>
+  <div class="hr-room zone grow" style="--d:2s">
+   <div class="zh"><span class="key" style="color:var(--ink)">Hvordan</span><span class="zsub" style="color:var(--ink)">Teamet eier handlingsrommet</span></div>
+   <div class="hr-grid">
+    <div class="hr-it a" style="--d:2.6s"><i>✓</i>Hvordan problemet løses</div>
+    <div class="hr-it a" style="--d:2.8s"><i>✓</i>Hva som gjøres først</div>
+    <div class="hr-it a" style="--d:3.0s"><i>✓</i>Valg av teknisk løsning</div>
+    <div class="hr-it a" style="--d:3.2s"><i>✓</i>Arbeidsform (Scrum, Kanban)</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-steps="1" data-n="(Ca. 1,5 min.) I praksis beveger teamet seg hele tiden mellom to rom. I problemrommet, som også kalles utforskning, spør det: løser vi riktig problem? Det betyr å snakke med brukere, se på data og utfordre antakelser. I løsningsrommet, som også kalles utvikling, spør det: hva er den beste løsningen? Det betyr å prototype, utvikle og teste. Poenget er at det er det samme teamet i begge rom. Det er ikke faser, og det er ingen overlevering mellom dem. (Klikk) Vær obs på to feller. I problemrommet: analysefella, der teamet utreder så lenge at ingenting blir prøvd ut. I løsningsrommet: byggefella, der teamet bygger før problemet er forstått. Det gode teamet veksler raskt mellom rommene.">
+ <h2 class="a">Ett team, to rom</h2>
+ <div class="rooms">
+  <div class="room c-mint a" style="--d:.3s"><h3 class="word">Problemrom</h3><span class="aka">også kalt utforskning</span><p class="quote">Løser vi riktig problem?</p>
+   <div class="trap a1" style="--d:0s"><i>!</i><div><b>Analysefella:</b> å utrede og analysere så lenge at ingenting blir prøvd ut.</div></div></div>
+  <div class="mid2 a" style="--d:.9s"><strong>samme team</strong><div class="rail"><span class="tok"></span></div></div>
+  <div class="room c-teal a" style="--d:.6s"><h3 class="word">Løsningsrom</h3><span class="aka">også kalt utvikling</span><p class="quote">Hva er den beste løsningen?</p>
+   <div class="trap a1" style="--d:.4s"><i>!</i><div><b>Byggefella:</b> å bygge løsninger før problemet er forstått.</div></div></div>
+ </div>
+ <p class="big a" style="--d:2.8s;font-weight:700">Ikke faser. Ikke overleveringer. Teamet veksler hele tiden.</p>
+</section>
+
+<section class="slide" data-steps="4" data-n="(Ca. 1,5 min.) Hvor mye frihet skal et produktteam ha? Det finnes grader. (Klikk) På nivå 1 er teamet myndiggjort: det bestemmer selv hvordan problemet løses, men drift og plattform tar seg av driften. (Klikk) På nivå 2 setter teamet selv løsningene i produksjon. (Klikk) På nivå 3 bygger, drifter og forbedrer teamet alt selv. (Klikk) Alle tre er produktteam. Nivå 1 er ikke en dårligere variant. Ofte er det et modenhetsnivå, men noen ganger er det riktig å bli der, for eksempel når felles drift, beredskap og sikkerhet gir den beste helheten.">
+ <h2 class="a">Hvor mye frihet?</h2>
+ <div class="stairs">
+  <div class="wrap" style="height:62%"><div class="step c-mint k1"><span class="lab">NIVÅ 1</span><h3>Myndiggjort</h3><p class="mid">Teamet bestemmer hvordan. Drift og plattform tar driften.</p></div></div>
+  <div class="wrap" style="height:80%"><div class="step k2" style="background:var(--green);color:#fff"><span class="lab">NIVÅ 2</span><h3>Myndiggjort og delvis autonomt</h3><p class="mid">Teamet setter selv i produksjon.</p></div></div>
+  <div class="wrap"><div class="step c-teal k3"><span class="lab">NIVÅ 3</span><h3>Myndiggjort og autonomt</h3><p class="mid">Teamet bygger, drifter og forbedrer selv.</p></div></div>
+ </div>
+ <p class="big a4" style="font-weight:700">Alle tre er produktteam. Hvor langt man går, avhenger av helheten.</p>
+</section>
+
+<section class="slide" data-n="(Ca. 1,5 min.) Hva skjer når vi har flere produktteam? De jobber i parallell, hver med sitt område, og leverer selvstendig til brukerne. Se prikkene: hvert team leverer i sitt eget tempo, uten å vente på de andre. Det som holder dem sammen, er felles retning ovenfra, altså strategi, mål og rammer, og en felles grunnmur nedenfra, plattformen med verktøy, sikkerhet og standardveier. Poenget er å dele inn teamene slik at avhengighetene mellom dem blir så få som mulig.">
+ <!-- få avhengigheter -->
+ <h2 class="a">Flere produktteam i parallell</h2>
+ <div class="fig"><svg viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tre produktteam i parallelle baner leverer hver for seg til brukere og tjenester, med felles retning over og felles plattform under">
+  <g class="pop" style="--d:.3s"><rect x="150" y="20" width="660" height="60" rx="14" fill="#0E3A31"/><text x="480" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#C3F1DA">Felles retning: strategi, mål og rammer</text></g>
+  <g class="pop" style="--d:0.8s"><rect x="150" y="118" width="660" height="78" rx="16" fill="rgba(123,239,178,.1)" stroke="#7BEFB2" stroke-width="2"/>
+   <text x="174" y="152" font-size="24" font-weight="700" fill="#fff">Produktteam A</text><text x="174" y="178" font-size="18" fill="#C3F1DA">Område A</text>
+   <circle r="11" cy="157" fill="#7BEFB2"><animate attributeName="cx" values="370;800" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="3.4s" repeatCount="indefinite"/></circle>
+   <circle r="11" cy="157" fill="#F0EADC"><animate attributeName="cx" values="370;800" dur="4.2s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="4.2s" begin="-1.3s" repeatCount="indefinite"/></circle>
+   <path d="M812 157 L842 157" stroke="#7BEFB2" stroke-width="3"/><path d="M836 149 L848 157 L836 165" fill="#7BEFB2"/></g>
+  <g class="pop" style="--d:1.1s"><rect x="150" y="222" width="660" height="78" rx="16" fill="rgba(123,239,178,.1)" stroke="#7BEFB2" stroke-width="2"/>
+   <text x="174" y="256" font-size="24" font-weight="700" fill="#fff">Produktteam B</text><text x="174" y="282" font-size="18" fill="#C3F1DA">Område B</text>
+   <circle r="11" cy="261" fill="#7BEFB2"><animate attributeName="cx" values="370;800" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" repeatCount="indefinite"/></circle>
+   <circle r="11" cy="261" fill="#F0EADC"><animate attributeName="cx" values="370;800" dur="3.6s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="3.6s" begin="-1.3s" repeatCount="indefinite"/></circle>
+   <path d="M812 261 L842 261" stroke="#7BEFB2" stroke-width="3"/><path d="M836 253 L848 261 L836 269" fill="#7BEFB2"/></g>
+  <g class="pop" style="--d:1.4s"><rect x="150" y="326" width="660" height="78" rx="16" fill="rgba(123,239,178,.1)" stroke="#7BEFB2" stroke-width="2"/>
+   <text x="174" y="360" font-size="24" font-weight="700" fill="#fff">Produktteam C</text><text x="174" y="386" font-size="18" fill="#C3F1DA">Område C</text>
+   <circle r="11" cy="365" fill="#7BEFB2"><animate attributeName="cx" values="370;800" dur="4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="4.4s" repeatCount="indefinite"/></circle>
+   <circle r="11" cy="365" fill="#F0EADC"><animate attributeName="cx" values="370;800" dur="3.0s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="3.0s" begin="-1.3s" repeatCount="indefinite"/></circle>
+   <path d="M812 365 L842 365" stroke="#7BEFB2" stroke-width="3"/><path d="M836 357 L848 365 L836 373" fill="#7BEFB2"/></g>
+  <g class="pop" style="--d:1.9s"><rect x="856" y="118" width="140" height="286" rx="16" fill="#C3F1DA"/><text x="926" y="252" text-anchor="middle" font-size="20" font-weight="700" fill="#002820">Brukere</text><text x="926" y="280" text-anchor="middle" font-size="20" font-weight="700" fill="#002820">og tjenester</text></g>
+  <g class="pop" style="--d:2.3s"><rect x="150" y="440" width="660" height="70" rx="14" fill="#004578"/><text x="480" y="483" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Plattform: felles verktøy, sikkerhet og standardveier</text></g>
+ </svg></div>
+ <p class="big a" style="--d:2.8s;font-weight:700">Hvert team leverer selvstendig, på felles retning og felles grunnmur.</p>
+</section>
+
+<section class="slide types" data-n="(Ca. 1,5 min.) Når flere team skal jobbe sammen, er det nyttig med et felles språk. Team Topologies, av Skelton og Pais, beskriver fire typer team. Verdistrømteamet er produktteamet vårt: det eier en strøm av verdi helt fram til brukerne, og de fleste team bør være slike. Plattformteamet gir verdistrømteamene selvbetjente verktøy og standardveier, så de slipper å finne opp alt selv. Tilretteleggingsteamet hjelper andre team med ny kompetanse en periode, for eksempel AI, og trekker seg så ut. Undersystemteamet eier en spesielt krevende del som krever dyp spesialistkunnskap. Målet med de tre siste er det samme: å gjøre verdistrømteamene raskere og mer selvstendige.">
+ <h2 class="a">Fire typer produktteam</h2>
+ <div class="tt">
+  <div class="tt-fig fig a" style="--d:.3s"><svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tre verdistrømteam (A, B og C) i baner, et undersystemteam ved enden av én bane, et tilretteleggingsteam som beveger seg på tvers, og et plattformteam under">
+   <g data-k="0" class="tk"><rect x="30" y="40" width="540" height="64" rx="12" fill="#7BEFB2"/><rect x="30" y="130" width="540" height="64" rx="12" fill="#7BEFB2"/><rect x="30" y="220" width="400" height="64" rx="12" fill="#7BEFB2"/>
+    <text x="52" y="80" font-size="20" font-weight="700" fill="#002820">Verdistrømteam A</text><text x="52" y="170" font-size="20" font-weight="700" fill="#002820">Verdistrømteam B</text><text x="52" y="260" font-size="20" font-weight="700" fill="#002820">Verdistrømteam C</text></g>
+   <g data-k="3" class="tk"><rect x="446" y="216" width="124" height="72" rx="12" fill="#E85700"/><text x="508" y="248" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Under-</text><text x="508" y="270" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">system</text></g>
+   <g data-k="2" class="tk"><rect y="24" width="84" height="278" rx="14" fill="#FFC36A" fill-opacity=".9"><animate attributeName="x" values="170;330;170" dur="7s" repeatCount="indefinite"/></rect></g>
+   <g data-k="1" class="tk"><rect x="30" y="320" width="540" height="110" rx="14" fill="#004578"/><text x="300" y="382" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Plattformteam</text></g>
+  </svg></div>
+  <div class="tt-list">
+   <div class="tti a" data-k="0" style="--d:.6s"><span class="sw" style="background:#7BEFB2"></span><div><b>Verdistrømteam</b><span>Produktteamet. Eier en strøm av verdi helt fram til brukerne.</span></div></div>
+   <div class="tti a" data-k="1" style="--d:.8s"><span class="sw" style="background:#004578"></span><div><b>Plattformteam</b><span>Gir de andre selvbetjente verktøy og standardveier.</span></div></div>
+   <div class="tti a" data-k="2" style="--d:1s"><span class="sw" style="background:#FFC36A"></span><div><b>Tilretteleggingsteam</b><span>Hjelper andre team med ny kompetanse en periode, og trekker seg så ut.</span></div></div>
+   <div class="tti a" data-k="3" style="--d:1.2s"><span class="sw" style="background:#E85700"></span><div><b>Undersystemteam</b><span>Eier en spesielt krevende del som krever dyp spesialistkunnskap.</span></div></div>
+   <p class="muted a" style="--d:1.4s;margin:0;font-size:15px">Fra Team Topologies (Skelton og Pais)</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-n="(Ca. 1 min.) Betyr dette at prosjekt er dødt? Nei. Prosjekt passer fortsatt godt når arbeidet har en tydelig slutt, når det handler om en anskaffelse eller kontrakt, eller når noe må være på plass til en planlagt lovendring. AMK IKT er et godt eksempel: et prosjekt med anskaffelse og innføring ved alle AMK-sentralene, som avvikles i januar 2027. Men løsningen lever videre. Hvem skal eie den da?">
+ <h2 class="a">Er prosjekt dødt? <span class="stamp">Nei.</span></h2>
+ <p class="big a" style="--d:.8s;font-weight:400">Prosjekt kan fortsatt passe:</p>
+ <div class="three">
+  <div class="card c-grey a" style="--d:1.1s"><span class="dotc" style="background:var(--green)"></span><p class="word" style="font-size:clamp(22px,2.2vw,32px);color:var(--white)">Tydelig slutt</p></div>
+  <div class="card c-grey a" style="--d:1.3s"><span class="dotc" style="background:var(--green)"></span><p class="word" style="font-size:clamp(22px,2.2vw,32px);color:var(--white)">Anskaffelse eller kontrakt</p></div>
+  <div class="card c-grey a" style="--d:1.5s"><span class="dotc" style="background:var(--green)"></span><p class="word" style="font-size:clamp(22px,2.2vw,32px);color:var(--white)">Planlagte lovendringer</p></div>
+ </div>
+ <div class="card c-teal a" style="--d:2.2s"><p class="big"><b>Eksempel: AMK IKT</b> avvikles som prosjekt i januar 2027. Løsningen lever videre. Hvem eier den da?</p></div>
+</section>
+
+
+
+<section class="slide" data-n="(Ca. 1 min.) Tilbake til de tre spørsmålene fra starten. Hvis dere bare husker tre ting fra i dag: Én: gi teamene mål, ikke bestillinger. To: bygg varige team som eier problemet, ikke bare oppgavene. Tre: gi teamene handlingsrom, men innenfor tydelige rammer. Resten, som hvor autonome teamene skal være og hvordan de deles opp, kan vi diskutere videre.">
+ <h2 class="a">Tre ting å ta med seg</h2>
+ <div class="take a" style="--d:.4s"><span class="num" style="background:var(--bright);color:var(--ink)">1</span><div class="pill c-grey" style="color:var(--white)">Mål, ikke bestillinger</div></div>
+ <div class="take a" style="--d:.9s"><span class="num" style="background:var(--green);color:#fff">2</span><div class="pill c-mint">Varige team som eier problemet</div></div>
+ <div class="take a" style="--d:1.4s"><span class="num" style="background:var(--cream);color:var(--ink)">3</span><div class="pill c-grey" style="color:var(--white)">Handlingsrom innenfor tydelige rammer</div></div>
+</section>
+
+<section class="slide dark endslide" data-steps="1" data-n="Takk for oppmerksomheten. (Klikk til slutt: Takk! knuses, prikkene samles og blir til en virvelvind som smeller, og bildet slås av som en gammel TV.) Åpne for spørsmål og diskusjon. Et godt startspørsmål kan være: hvilken av de to måtene å jobbe på ligner mest på hvordan vi jobber i dag?">
+ <canvas id="endc" aria-hidden="true"></canvas>
+ <div class="endtxt">
+  <h1 class="a" style="--d:2.2s;color:var(--white);font-size:clamp(64px,10vw,150px)">Takk!</h1>
+  </div>
+</section>
+
+</main>
+
+<div class="black" id="black"></div>
+<div class="pgnum" id="pgnum" aria-hidden="true"></div>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+<nav class="ctl" aria-label="Navigasjon">
+ <button id="prev" aria-label="Forrige lysbilde">←</button>
+ <button id="next" aria-label="Neste lysbilde">→</button>
+ <span class="cnt" id="cnt">1 / 16</span>
+ <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+ <button id="nb" aria-pressed="false" title="Talenotater (N)">Notater</button>
+ <button id="fs" title="Fullskjerm (F)" aria-label="Fullskjerm">⛶</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const cnt=document.getElementById('cnt'),bar=document.getElementById('bar'),notes=document.getElementById('notes'),nb=document.getElementById('nb');
+let cur=0;
+
+
+const cv=document.getElementById('cloud'),cx2=cv.getContext('2d'),bcv=document.getElementById('cloudbg'),bx2=bcv.getContext('2d'),it1=document.getElementById('it1'),it2=document.getElementById('it2');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let CW=0,CH=0,DPR=1,cloudOn=false,cT0=0,raf=0;
+const team=[['Produktleder',-90],['Teknisk leder',-18],['Utviklere',54],['Data og AI',126],['Designer',198]];
+const outer=[['Fagfolk',-148],['Brukere',-32],['Drift',32],['Plattform',148]];
+const ringR=()=>{const S=Math.min(CW,CH);return[Math.min(CW*.46,S*.82),S*.44]};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const P=[];
+const add=(g,k,cnt,sd,col,al)=>{for(let i=0;i<cnt;i++)P.push({g,k,dx:gauss()*sd,dy:gauss()*sd,sx:rnd(),sy:rnd(),ph:rnd()*6.28,sp:.5+rnd(),col,al,sz:rnd()<.12?2.2:1.3})};
+team.forEach((_,k)=>add('t',k,480,.05,'228,250,238',.85));
+for(let i=0;i<1500;i++)P.push({g:'o',k:0,th:rnd()*6.283,dx:gauss()*.016,dy:gauss()*.016,sx:rnd(),sy:rnd(),ph:rnd()*6.28,sp:.5+rnd(),col:'240,234,220',al:.55,sz:rnd()<.1?2:1.3});
+add('c',0,260,.035,'123,239,178',.95);
+add('b',0,1000,0,'196,242,218',.22);
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+function pos(g,k,th){const S=Math.min(CW,CH),mx=CW*.5,my=CH*.5;if(g==='c'||g==='b')return[mx,my];if(g==='o'){const r=ringR(),a=th!==undefined?th:outer[k][1]*Math.PI/180;return[mx+r[0]*Math.cos(a),my+r[1]*Math.sin(a)]}const a=team[k][1]*Math.PI/180;return[mx+S*.27*Math.cos(a),my+S*.235*Math.sin(a)]}
+let BW=0,BH=0;function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);CW=r.width;CH=r.height;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);const b=bcv.getBoundingClientRect();BW=b.width;BH=b.height;bcv.width=Math.round(BW*DPR);bcv.height=Math.round(BH*DPR)}
+const cro=new ResizeObserver(()=>{size();if(!cloudOn||RM)frame(performance.now())});cro.observe(cv);
+function label(t,x,y,fs,col,al,bold){cx2.globalAlpha=al;cx2.font=(bold?'700 ':'600 ')+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.lineWidth=6;cx2.strokeStyle='rgba(0,41,32,.85)';cx2.strokeText(t,x,y);cx2.fillStyle=col;cx2.fillText(t,x,y);cx2.globalAlpha=1}
+function frame(now){
+ const t=RM?99:(now-cT0)/1000,S=Math.min(CW,CH);
+ cx2.setTransform(DPR,0,0,DPR,0,0);cx2.clearRect(0,0,CW,CH);bx2.setTransform(DPR,0,0,DPR,0,0);bx2.clearRect(0,0,BW,BH);
+ const pt=ease((t-tT-.3)/2.4),pc=ease((t-tT-1.6)/1.6),pl=ease((t-tT-2.6)/1.2),po=ease((t-oT)/2.4);
+ it1.classList.toggle('act',t>=tT);const fa=ease((t-tT)/.9);it2.classList.toggle('act',t>=oT);
+ for(const q of P){
+  if(q.g==='b'){const a=fa*q.al;if(a>.004){bx2.fillStyle='rgba('+q.col+','+a.toFixed(3)+')';bx2.fillRect(q.sx*BW+Math.sin(t*q.sp+q.ph)*4,q.sy*BH+Math.cos(t*q.sp*.8+q.ph)*4,q.sz,q.sz)}continue}
+  const p=q.g==='t'?pt:q.g==='o'?po:q.g==='c'?pc:1;
+  let tx,ty;if(q.g==='b'){tx=q.sx*CW;ty=q.sy*CH}else{const c=pos(q.g,q.k,q.th);tx=c[0]+q.dx*S;ty=c[1]+q.dy*S}
+  const j=S*.006;
+  const x=q.sx*CW+(tx-q.sx*CW)*p+Math.sin(t*q.sp+q.ph)*j,y=q.sy*CH+(ty-q.sy*CH)*p+Math.cos(t*q.sp*.8+q.ph)*j;
+  const al=fa*(q.g==='o'?q.al*(.35+.65*po):q.g==='b'?q.al:q.al*(.3+.7*p));if(al<.004)continue;
+  cx2.fillStyle='rgba('+q.col+','+al.toFixed(3)+')';cx2.fillRect(x,y,q.sz,q.sz);
+ }
+ const m=pos('c',0),fs=Math.max(14,Math.min(26,S*.042));
+ if(pl>0){cx2.strokeStyle='rgba(123,239,178,.75)';cx2.lineWidth=2;team.forEach((_,k)=>{const c=pos('t',k);cx2.beginPath();cx2.moveTo(m[0],m[1]);cx2.lineTo(m[0]+(c[0]-m[0])*pl*.78,m[1]+(c[1]-m[1])*pl*.78);cx2.stroke()})}
+ if(pt>0){cx2.fillStyle='rgba(123,239,178,'+(.05*pt).toFixed(3)+')';cx2.beginPath();cx2.ellipse(m[0],m[1],S*.4,S*.355,0,0,6.283);cx2.fill();cx2.strokeStyle='rgba(123,239,178,'+(.25*pt).toFixed(3)+')';cx2.lineWidth=1.5;cx2.stroke()}
+ if(pc>0){const r=7+3*Math.sin(t*2.4);cx2.globalAlpha=pc;cx2.fillStyle='rgba(123,239,178,.25)';cx2.beginPath();cx2.arc(m[0],m[1],r*3,0,6.283);cx2.fill();cx2.fillStyle='#7BEFB2';cx2.beginPath();cx2.arc(m[0],m[1],r+3,0,6.283);cx2.fill();cx2.globalAlpha=1;label('Felles mål',m[0],m[1]-S*.06,fs*1.1,'#7BEFB2',pc,true)}
+ team.forEach(([n],k)=>{const c=pos('t',k);label(n,c[0],c[1]-S*.075,fs,'#ffffff',pt,true)});
+ outer.forEach(([n],k)=>{const c=pos('o',k);label(n,c[0],c[1]+fs*.35,fs,'#F0EADC',po,true)});
+ if(cloudOn&&!RM)raf=requestAnimationFrame(frame);
+}
+
+const ec=document.getElementById('endc'),ex=ec.getContext('2d');
+const MARK='M37.8 1.7C35.5-0.6 31.9-0.6 29.6 1.7L21.5 9.8C23.7 7.5 23.7 3.9 21.4 1.7 19.1-0.6 15.5-0.6 13.2 1.7L1.7 13.2C-0.6 15.5-0.6 19.1 1.7 21.4 4 23.7 7.6 23.7 9.9 21.4L18 13.3C15.8 15.6 15.8 19.2 18.1 21.4 20.4 23.7 24 23.7 26.3 21.4L37.8 9.9C40 7.6 40 3.9 37.8 1.7';
+const mp=new Path2D(MARK),off=document.createElement('canvas').getContext('2d');
+const EP=[];let es=11;const er=()=>(es=es*16807%2147483647)/2147483647;
+while(EP.length<2600){const x=er()*39.6,y=er()*23.1;if(off.isPointInPath(mp,x,y))EP.push({u:x/39.6,v:y/23.1,sx:er(),sy:er(),ph:er()*6.28,sp:.6+er(),c:er()<.75?'123,239,178':(er()<.5?'195,241,218':'240,234,220'),sz:er()<.15?2.4:1.5})}
+for(let i=0;i<500;i++)EP.push({bg:1,sx:er(),sy:er(),ph:er()*6.28,sp:.4+er(),c:'195,241,218',sz:1.2});
+let EW=0,EH=0,ED=1,endOn=false,eT0=0,eraf=0;
+function esize(){const r=ec.getBoundingClientRect();ED=Math.min(2,devicePixelRatio||1);EW=r.width;EH=r.height;ec.width=Math.round(EW*ED);ec.height=Math.round(EH*ED)}
+const ero=new ResizeObserver(()=>{esize();if(!endOn||RM)eframe(performance.now())});ero.observe(ec);
+function eframe(now){
+ const t=RM?99:(now-eT0)/1000,narrow=EW<700;
+ ex.setTransform(ED,0,0,ED,0,0);if(!boomAt)ex.clearRect(0,0,EW,EH);
+ const mw=narrow?EW*.8:Math.min(EW*.48,EH*1.25),mh=mw*23.1/39.6,ox=narrow?(EW-mw)/2:EW*.47,oy=narrow?EH*.58:(EH-mh)/2;
+ const p=ease((t-.2)/2.6),wave=(t%6)/6;
+ if(boomAt){boomFrame(now,ox,oy,mw,mh);if(endOn)eraf=requestAnimationFrame(eframe);return}
+ for(const q of EP){
+  let x,y,al;
+  if(q.bg){x=q.sx*EW+Math.sin(t*q.sp+q.ph)*6;y=q.sy*EH+Math.cos(t*q.sp+q.ph)*6;al=.18}
+  else{const tx=ox+q.u*mw,ty=oy+q.v*mh,j=1.6;x=q.sx*EW+(tx-q.sx*EW)*p+Math.sin(t*q.sp+q.ph)*j;y=q.sy*EH+(ty-q.sy*EH)*p+Math.cos(t*q.sp+q.ph)*j;
+   const d=Math.abs(q.u-wave);al=.35+.65*p+(p>.99&&d<.06?.4:0)}
+  q.x=x;q.y=y;ex.fillStyle='rgba('+q.c+','+Math.min(1,al).toFixed(3)+')';ex.fillRect(x,y,q.sz,q.sz);
+ }
+ if(endOn&&!RM)eraf=requestAnimationFrame(eframe);
+}
+
+let boomAt=0;const black=document.getElementById('black');
+const GA=1,CY=3,VX=GA+CY;
+const SH=1.1;let TP=[];
+function textFrags(){TP=[];const h=document.querySelector('.endtxt h1');if(!h)return;const hr=h.getBoundingClientRect(),cr=ec.getBoundingClientRect(),cs=getComputedStyle(h);
+ const W=Math.ceil(hr.width),H=Math.ceil(hr.height);if(!W||!H)return;const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d');
+ o.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;o.textBaseline='middle';o.fillStyle='#fff';o.fillText(h.textContent.trim(),0,H/2);
+ const d=o.getImageData(0,0,W,H).data,st=Math.max(2,Math.round(parseFloat(cs.fontSize)/60));
+ for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){if(d[(y*W+x)*4+3]>128)TP.push({x:hr.left-cr.left+x,y:hr.top-cr.top+y,c:er()<.8?'255,255,255':'195,241,218',sz:st+.4,txt:1})}}
+function boom(){if(!endOn)return;textFrags();boomAt=performance.now();const cx=EW/2,cy=EH/2,R0=Math.min(EW,EH);
+ for(const q of [...EP,...TP]){const x0=q.x??cx,y0=q.y??cy,an=er()*6.283,m=(q.txt?.03+er()*.09:.01+er()*.05)*R0;q.sx0=x0;q.sy0=y0;q.dx=Math.cos(an)*m+(q.txt?(x0-cx)*.08:0);q.dy=Math.sin(an)*m+(q.txt?R0*.04*er():0);q.rot=er()*6.283}
+ for(const q of [...EP,...TP]){const g=Math.sqrt(-2*Math.log(er()+1e-9))*Math.cos(6.283*er()),ga=er()*6.283,gr=Math.abs(g)*R0*.045;q.gx=Math.cos(ga)*gr;q.gy=Math.sin(ga)*gr;q.arm=Math.floor(er()*3);q.s=Math.pow(er(),.8);q.n=(er()-.5)*(.25+.5*q.s);q.lag=er()*.3;q.th=er()*6.283;q.deb=er()<.12}if(RM){black.classList.add('on');return}}
+const TE=5;let SP=[];
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function storm(T,cx,cy){
+ const R0=Math.min(EW,EH);
+ ex.fillStyle='rgba(0,40,32,'+(1-.8*sm((T-.3)/1.6)).toFixed(3)+')';ex.fillRect(0,0,EW,EH);
+ const dk=1-Math.exp(-2.6*T),ga=.9*Math.pow(Math.max(0,T-.5),1.6),tt=T-1.5,f0=tt/1.6,spin=tt>0?tt*(1.4+1.2*tt):0,ca=Math.cos(ga),sa=Math.sin(ga);
+ for(const q of [...EP,...TP]){
+  let x=q.sx0+q.dx*dk,y=q.sy0+q.dy*dk;
+  const g=sm((T-.45-q.lag*1.2)/1.3);
+  if(g>0){const bx=cx+(q.gx*ca-q.gy*sa)*(1+.6*sm(f0)),by=cy+(q.gx*sa+q.gy*ca);x+=(bx-x)*g;y+=(by-y)*g}
+  let al=q.bg?(.25+.75*g):1;
+  const f=sm(f0-q.lag*.4);
+  if(f>0){const H=R0*.82,yb=cy+H*.5,h=q.s;let sx,sy,th;
+   if(q.deb){const r=R0*(.06+.16*h);th=q.th-spin*1.6;sx=cx+Math.sin(tt*2.2)*R0*.05+Math.cos(th)*r;sy=yb+Math.sin(th)*r*.22-Math.abs(Math.sin(th*3+tt*4))*R0*.012}
+   else{const r=(R0*.025+R0*.3*Math.pow(h,1.7))*(1+q.n*(.5+.6*q.s));th=q.th-spin*(2.4-1.3*h);
+    const wob=Math.sin(tt*2.2+h*1.8)*R0*.05*(1-h)+Math.sin(tt*1.3)*R0*.02+Math.sin(h*3.4+tt*1.6)*R0*.07*h;
+    sx=cx+wob+Math.cos(th)*r;sy=yb-h*H+Math.sin(th)*r*.22+q.n*R0*.05*h}
+   x+=(sx-x)*f;y+=(sy-y)*f;al*=1-f*.55*(1-(Math.sin(th)*.5+.5))}
+  q.lx=q.vxp??x;q.ly=q.vyp??y;q.vxp=x;q.vyp=y;
+  const z=q.txt?q.sz*(1-.35*g):q.sz;ex.fillStyle='rgba('+q.c+','+al.toFixed(3)+')';ex.fillRect(x,y,z,z)}
+ if(T<.14){ex.fillStyle='rgba(255,255,255,'+(.25*(1-T/.14)).toFixed(3)+')';ex.fillRect(0,0,EW,EH)}
+}
+let burstSet=false;
+function unboom(){boomAt=0;burstSet=false;SP=[];for(const q of [...EP,...TP]){q.vxp=q.vyp=undefined}black.classList.remove('on');if(endOn){eT0=performance.now()-4000}}
+function boomFrame(now,ox,oy,mw,mh){
+ const T=(now-boomAt)/1000,cx=EW/2,cy=EH/2,E=1.05;
+ if(T<TE){storm(T,cx,cy);return}
+ const t=T-TE,V=Math.min(EW,EH);
+ if(!burstSet){burstSet=true;const all=[...EP,...TP];
+  const kick=(q,m)=>{const an=Math.atan2(q.by-cy,q.bx-cx)+(er()-.5)*1.1,v=V*m;q.vx=Math.cos(an)*v+((q.vxp??0)-(q.lx??0))*14;q.vy=Math.sin(an)*v+((q.vyp??0)-(q.ly??0))*14};
+  for(const q of all){q.bx=q.vxp??cx;q.by=q.vyp??cy;kick(q,.1+er()*.55)}
+  SP=[];const cols=['255,255,255','123,239,178','195,241,218','240,234,220'];
+  for(let i=0;i<4500;i++){const o=all[(er()*all.length)|0],q={bx:(o.bx??cx)+(er()-.5)*8,by:(o.by??cy)+(er()-.5)*8,c:cols[(er()*4)|0],sz:.9+er()*1.6,vxp:o.vxp,vyp:o.vyp,lx:o.lx,ly:o.ly};kick(q,.15+er()*.8);SP.push(q)}}
+ ex.fillStyle='rgba(0,40,32,'+(t<.25?1:.38)+')';ex.fillRect(0,0,EW,EH);
+ const D=(1-Math.exp(-3.4*t))+.2*t,sy=t<E?1:Math.max(0,1-ease((t-E)/.4)),sx=t<E+.4?1:Math.max(0,1-ease((t-E-.4)/.26));
+ for(const q of [...EP,...TP,...SP]){
+  const x=q.bx+q.vx*D,y=q.by+q.vy*D;
+  ex.fillStyle='rgba('+q.c+',1)';ex.fillRect(cx+(x-cx)*sx,cy+(y-cy)*sy,q.sz,Math.max(.6,q.sz*sy));
+ }
+ if(t<.22){ex.fillStyle='rgba(255,255,255,'+(.4*(1-t/.22)).toFixed(3)+')';ex.fillRect(0,0,EW,EH)}
+ if(t>E){const half=Math.max(1.5,cy*sy);ex.fillStyle='#000';ex.fillRect(0,0,EW,cy-half);ex.fillRect(0,cy+half,EW,EH-cy-half);
+  if(sy<.25){const w=EW*sx,a=Math.min(1,(.25-sy)*6);ex.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';ex.fillRect(cx-w/2,cy-1.5,w,3);ex.fillStyle='rgba(195,241,218,'+(a*.35).toFixed(3)+')';ex.fillRect(cx-w/2,cy-6,w,12)}
+  if(sx<.05){const k=Math.min(1,(t-E-.66)/.35),r=Math.max(0,4*(1-k));ex.fillStyle='rgba(255,255,255,'+(1-k).toFixed(3)+')';ex.beginPath();ex.arc(cx,cy,r+.5,0,6.283);ex.fill()}}
+ if(t>E+1.05)black.classList.add('on');
+}
+function endFx(on){if(on===endOn)return;endOn=on;cancelAnimationFrame(eraf);if(!on)unboom();if(on){esize();eT0=performance.now();RM?eframe(performance.now()):eraf=requestAnimationFrame(eframe)}}
+
+function hroom(){}
+let ttT=0;const tts=document.querySelector('.types');
+function types(on){clearInterval(ttT);tts.classList.remove('cyc');tts.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(!on||RM)return;let k=-1;const step=()=>{k=(k+1)%4;tts.classList.add('cyc');tts.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',+e.dataset.k===k))};setTimeout(()=>{if(tts.classList.contains('on')){step();ttT=setInterval(step,9400)}},1800)}
+let oT=Infinity,tT=Infinity;
+function cloud(on){if(on===cloudOn)return;cloudOn=on;tT=oT=Infinity;cancelAnimationFrame(raf);if(on){size();cT0=performance.now();RM?frame(performance.now()):raf=requestAnimationFrame(frame)}}
+let step=0,lock=0;
+function setStep(n){step=n;const sl=slides[cur];for(let k=1;k<=4;k++)sl.classList.toggle('s'+k,n>=k);if(sl.classList.contains('cloudslide')){const nw=RM?0:(performance.now()-cT0)/1000;tT=n>=1?(tT===Infinity?nw:tT):Infinity;oT=n>=2?(oT===Infinity?nw:oT):Infinity;if(RM)frame(performance.now())}if(sl.classList.contains('endslide')){if(n>=1)boom();else if(boomAt)unboom()}}
+function show(i,st=0){
+ cur=i;
+ slides.forEach((s,k)=>{s.classList.toggle('on',k===i);if(k!==i)s.classList.remove('s1')});
+ cloud(slides[i].classList.contains('cloudslide'));
+ types(slides[i].classList.contains('types'));
+ hroom(slides[i].id==='hrs');
+ endFx(slides[i].classList.contains('endslide'));
+ setStep(st);
+ cnt.textContent=(i+1)+' / '+slides.length;
+ {const pn=document.getElementById('pgnum');pn.textContent=(i+1)+' / '+slides.length;pn.classList.toggle('off',i===0||i===slides.length-1)}
+ bar.style.width=((i+1)/slides.length*100)+'%';
+ notes.innerHTML='<b>Lysbilde '+(i+1)+'.</b> ';
+ notes.appendChild(document.createTextNode(slides[i].dataset.n||''));
+ try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+}
+function morphOrbs(){
+ const W=deck.clientWidth,s2=slides[1],orbs=[...slides[0].querySelectorAll('.orbs span')];
+ if(RM||!orbs.length||!orbs[0].getBoundingClientRect().width)return;
+ const nums=[...s2.querySelectorAll('.num')];if(nums.length<3)return;
+ s2.classList.add('measure');const tr=nums.map(n=>n.getBoundingClientRect());s2.classList.remove('measure');
+ s2.classList.add('morph');nums.forEach(n=>n.style.visibility='hidden');
+ const map=[1,0,2];
+ orbs.forEach((o,k)=>{const r=o.getBoundingClientRect(),t=tr[map[k]],n=nums[map[k]],c0=getComputedStyle(o).backgroundColor,c1=getComputedStyle(n).backgroundColor;
+  const c=document.createElement('div');c.className='morphc';document.body.appendChild(c);o.style.visibility='hidden';
+  const an=c.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',background:c0},{left:(t.left-W)+'px',top:t.top+'px',width:t.width+'px',height:t.height+'px',background:c1}],{duration:1050,delay:k*90,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+  an.onfinish=()=>{n.style.visibility='visible';c.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>c.remove()}});
+}
+function unmorph(i){if(i===0)slides[0].querySelectorAll('.orbs span').forEach(o=>o.style.visibility='');if(i!==1){slides[1].classList.remove('morph');slides[1].querySelectorAll('.num').forEach(n=>n.style.visibility='')}document.querySelectorAll('.morphc').forEach(c=>c.remove())}
+function go(i,st=0){
+ i=Math.max(0,Math.min(slides.length-1,i));
+ if(i===cur&&st===step)return;
+ unmorph(i);if(cur===0&&i===1)morphOrbs();
+ lock=Date.now()+1100;
+ deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'});
+ show(i,st);
+}
+const maxSt=i=>+(slides[i].dataset.steps||0);
+function next(){if(step<maxSt(cur))setStep(step+1);else if(cur<slides.length-1)go(cur+1,0)}
+function prev(){if(step>0)setStep(step-1);else if(cur>0)go(cur-1,maxSt(cur-1))}
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6&&Date.now()>lock){const k=slides.indexOf(e.target);if(k!==cur)show(k,0)}}},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=prev;
+document.getElementById('next').onclick=next;
+function toggleNotes(){const on=notes.classList.toggle('show');nb.setAttribute('aria-pressed',on)}
+nb.onclick=toggleNotes;
+function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+document.getElementById('fs').onclick=fullscreen;
+let idleT=0;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)};
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('isfs',!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if(k==='Home'){go(0)}else if(k==='End'){go(slides.length-1)}
+ else if(k==='n'||k==='N'){toggleNotes()}
+ else if(k==='f'||k==='F'){fullscreen()}
+});
+window.addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
+const m=/^#s(\d+)$/.exec(location.hash);
+const start=m?Math.min(slides.length-1,Math.max(0,+m[1]-1)):0;
+cur=-1;requestAnimationFrame(()=>{deck.scrollTo({left:start*deck.clientWidth});show(start)});
+window.addEventListener('hashchange',()=>{const h=/^#s(\d+)$/.exec(location.hash);if(h&&+h[1]-1!==cur)go(+h[1]-1)});
+}
+</script>
+</body>
+</html>
