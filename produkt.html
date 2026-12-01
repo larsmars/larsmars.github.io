@@ -160,10 +160,10 @@ svg text{font-family:Arial,Helvetica,sans-serif}
 .trap{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:rgba(0,40,32,.1);border-radius:14px;padding:12px 14px;font-size:clamp(16px,1.5vw,21px);line-height:1.35}
 .trap i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-style:normal;font-weight:700}
 .rail{width:100%;height:4px;background:var(--white);position:relative;border-radius:2px}
-.rail::before,.rail::after{content:"";position:absolute;top:-8px;border:10px solid transparent}
+.rail::before,.rail::after{content:"";position:absolute;z-index:1;top:-8px;border:10px solid transparent}
 .rail::before{left:-12px;border-right-color:var(--white)}
 .rail::after{right:-12px;border-left-color:var(--white)}
-.tok{position:absolute;top:-9px;left:0;width:22px;height:22px;border-radius:50%;background:var(--green)}
+.tok{position:absolute;z-index:2;top:-9px;left:0;width:22px;height:22px;border-radius:50%;background:var(--green)}
 .on .tok{animation:shuttle 2.6s ease-in-out infinite alternate}
 @keyframes shuttle{to{left:calc(100% - 22px)}}
 .aka{align-self:flex-start;background:var(--ink);color:var(--bright);border-radius:999px;padding:4px 14px;font-size:clamp(13px,1.2vw,17px);font-weight:700;margin-top:-4px}
@@ -371,7 +371,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
 </section>
 
 <section class="slide" data-steps="4" data-n="(Ca. 1,5 min.) Hvor mye frihet skal et produktteam ha? Det finnes grader. (Klikk) På nivå 1 er teamet myndiggjort: det bestemmer selv hvordan problemet løses, men drift og plattform tar seg av driften. (Klikk) På nivå 2 setter teamet selv løsningene i produksjon. (Klikk) På nivå 3 bygger, drifter og forbedrer teamet alt selv. (Klikk) Alle tre er produktteam. Nivå 1 er ikke en dårligere variant. Ofte er det et modenhetsnivå, men noen ganger er det riktig å bli der, for eksempel når felles drift, beredskap og sikkerhet gir den beste helheten.">
- <h2 class="a">Hvor mye frihet?</h2>
+ <h2 class="a">Fra myndiggjort til autonomt</h2>
  <div class="stairs">
   <div class="wrap" style="height:62%"><div class="step c-mint k1"><span class="lab">NIVÅ 1</span><h3>Myndiggjort</h3><p class="mid">Teamet bestemmer hvordan. Drift og plattform tar driften.</p></div></div>
   <div class="wrap" style="height:80%"><div class="step k2" style="background:var(--green);color:#fff"><span class="lab">NIVÅ 2</span><h3>Myndiggjort og delvis autonomt</h3><p class="mid">Teamet setter selv i produksjon.</p></div></div>
@@ -490,14 +490,16 @@ for(let i=0;i<1500;i++)P.push({g:'o',k:0,th:rnd()*6.283,dx:gauss()*.016,dy:gauss
 add('c',0,260,.035,'123,239,178',.95);
 add('b',0,1000,0,'196,242,218',.22);
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
-function pos(g,k,th){const S=Math.min(CW,CH),mx=CW*.5,my=CH*.5;if(g==='c'||g==='b')return[mx,my];if(g==='o'){const r=ringR(),a=th!==undefined?th:outer[k][1]*Math.PI/180;return[mx+r[0]*Math.cos(a),my+r[1]*Math.sin(a)]}const a=team[k][1]*Math.PI/180;return[mx+S*.27*Math.cos(a),my+S*.235*Math.sin(a)]}
+let tNow=0;
+function pos(g,k,th){const S=Math.min(CW,CH),mx=CW*.5,my=CH*.5;if(g==='c'||g==='b')return[mx,my];if(g==='o'){const r=ringR(),a=th!==undefined?th:outer[k][1]*Math.PI/180;return[mx+r[0]*Math.cos(a),my+r[1]*Math.sin(a)]}const a=team[k][1]*Math.PI/180;const w=a+.045*Math.sin(tNow*.55+k*1.7),rr=S*.245*(1+.035*Math.sin(tNow*.8+k*2.3));return[mx+rr*Math.cos(w),my+rr*Math.sin(w)]}
 let BW=0,BH=0;function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);CW=r.width;CH=r.height;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);const b=bcv.getBoundingClientRect();BW=b.width;BH=b.height;bcv.width=Math.round(BW*DPR);bcv.height=Math.round(BH*DPR)}
 const cro=new ResizeObserver(()=>{size();if(!cloudOn||RM)frame(performance.now())});cro.observe(cv);
-function label(t,x,y,fs,col,al,bold){cx2.globalAlpha=al;cx2.font=(bold?'700 ':'600 ')+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.lineWidth=6;cx2.strokeStyle='rgba(0,41,32,.85)';cx2.strokeText(t,x,y);cx2.fillStyle=col;cx2.fillText(t,x,y);cx2.globalAlpha=1}
+function pill(t,x,y,fs,al,bg,bd,col){if(al<=0)return;cx2.globalAlpha=al;cx2.font='400 '+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.textBaseline='middle';const w=cx2.measureText(t).width+fs*1.1,h=fs*1.75;cx2.beginPath();cx2.roundRect(x-w/2,y-h/2,w,h,h/2);cx2.fillStyle=bg;cx2.fill();cx2.lineWidth=2;cx2.strokeStyle=bd;cx2.stroke();cx2.fillStyle=col;cx2.fillText(t,x,y+1);cx2.textBaseline='alphabetic';cx2.globalAlpha=1}
+function label(t,x,y,fs,col,al,bold){cx2.globalAlpha=al;cx2.font=(bold?'700 ':'400 ')+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.lineWidth=6;cx2.strokeStyle='rgba(0,41,32,.85)';cx2.strokeText(t,x,y);cx2.fillStyle=col;cx2.fillText(t,x,y);cx2.globalAlpha=1}
 function frame(now){
  const t=RM?99:(now-cT0)/1000,S=Math.min(CW,CH);
  cx2.setTransform(DPR,0,0,DPR,0,0);cx2.clearRect(0,0,CW,CH);bx2.setTransform(DPR,0,0,DPR,0,0);bx2.clearRect(0,0,BW,BH);
- const pt=ease((t-tT-.3)/2.4),pc=ease((t-tT-1.6)/1.6),pl=ease((t-tT-2.6)/1.2),po=ease((t-oT)/2.4);
+ tNow=t;const pt=ease((t-tT-.3)/2.4),pc=ease((t-tT-1.6)/1.6),pl=ease((t-tT-2.6)/1.2),po=ease((t-oT)/2.4);
  it1.classList.toggle('act',t>=tT);const fa=ease((t-tT)/.9);it2.classList.toggle('act',t>=oT);
  for(const q of P){
   if(q.g==='b'){const a=fa*q.al;if(a>.004){bx2.fillStyle='rgba('+q.col+','+a.toFixed(3)+')';bx2.fillRect(q.sx*BW+Math.sin(t*q.sp+q.ph)*4,q.sy*BH+Math.cos(t*q.sp*.8+q.ph)*4,q.sz,q.sz)}continue}
@@ -509,11 +511,11 @@ function frame(now){
   cx2.fillStyle='rgba('+q.col+','+al.toFixed(3)+')';cx2.fillRect(x,y,q.sz,q.sz);
  }
  const m=pos('c',0),fs=Math.max(14,Math.min(26,S*.042));
- if(pl>0){cx2.strokeStyle='rgba(123,239,178,.75)';cx2.lineWidth=2;team.forEach((_,k)=>{const c=pos('t',k);cx2.beginPath();cx2.moveTo(m[0],m[1]);cx2.lineTo(m[0]+(c[0]-m[0])*pl*.78,m[1]+(c[1]-m[1])*pl*.78);cx2.stroke()})}
- if(pt>0){cx2.fillStyle='rgba(123,239,178,'+(.05*pt).toFixed(3)+')';cx2.beginPath();cx2.ellipse(m[0],m[1],S*.4,S*.355,0,0,6.283);cx2.fill();cx2.strokeStyle='rgba(123,239,178,'+(.25*pt).toFixed(3)+')';cx2.lineWidth=1.5;cx2.stroke()}
- if(pc>0){const r=7+3*Math.sin(t*2.4);cx2.globalAlpha=pc;cx2.fillStyle='rgba(123,239,178,.25)';cx2.beginPath();cx2.arc(m[0],m[1],r*3,0,6.283);cx2.fill();cx2.fillStyle='#7BEFB2';cx2.beginPath();cx2.arc(m[0],m[1],r+3,0,6.283);cx2.fill();cx2.globalAlpha=1;label('Felles mål',m[0],m[1]-S*.06,fs*1.1,'#7BEFB2',pc,true)}
- team.forEach(([n],k)=>{const c=pos('t',k);label(n,c[0],c[1]-S*.075,fs,'#ffffff',pt,true)});
- outer.forEach(([n],k)=>{const c=pos('o',k);label(n,c[0],c[1]+fs*.35,fs,'#F0EADC',po,true)});
+ if(pl>0){cx2.strokeStyle='rgba(123,239,178,.85)';cx2.lineWidth=2.5;team.forEach((_,k)=>{const c=pos('t',k),ex=m[0]+(c[0]-m[0])*pl,ey=m[1]+(c[1]-m[1])*pl,dx=ex-m[0],dy=ey-m[1],bw=.09*Math.sin(tNow*1.1+k*1.9);cx2.beginPath();cx2.moveTo(m[0],m[1]);cx2.quadraticCurveTo(m[0]+dx*.5-dy*bw,m[1]+dy*.5+dx*bw,ex,ey);cx2.stroke()})}
+ if(pt>0){cx2.fillStyle='rgba(123,239,178,'+(.05*pt).toFixed(3)+')';cx2.beginPath();cx2.ellipse(m[0],m[1],S*.405,S*.405,0,0,6.283);cx2.fill();cx2.strokeStyle='rgba(123,239,178,'+(.25*pt).toFixed(3)+')';cx2.lineWidth=1.5;cx2.stroke()}
+ if(pc>0){const r=7+3*Math.sin(t*2.4);cx2.globalAlpha=pc;cx2.fillStyle='rgba(123,239,178,.25)';cx2.beginPath();cx2.arc(m[0],m[1],r*3,0,6.283);cx2.fill();cx2.fillStyle='#7BEFB2';cx2.beginPath();cx2.arc(m[0],m[1],r+3,0,6.283);cx2.fill();cx2.globalAlpha=1;pill('Felles mål',m[0],m[1],fs,pc,'#7BEFB2','#7BEFB2','#002820')}
+ team.forEach(([n],k)=>{const c=pos('t',k);pill(n,c[0],c[1],fs*.9,pt,'rgba(0,40,32,.94)','#7BEFB2','#ffffff')});
+ outer.forEach(([n],k)=>{const c=pos('o',k);label(n,c[0],c[1]+fs*.35,fs,'#F0EADC',po,false)});
  if(cloudOn&&!RM)raf=requestAnimationFrame(frame);
 }
 
