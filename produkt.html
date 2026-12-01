@@ -78,7 +78,7 @@ svg text{font-family:Arial,Helvetica,sans-serif}
 .tti b{display:block;font-size:clamp(20px,2vw,30px)}
 .tti span:not(.sw){display:block;color:var(--mint);font-size:clamp(16px,1.5vw,21px);line-height:1.3;margin-top:4px}
 .sw{width:22px;height:22px;border-radius:6px;margin-top:6px}
-.types.cyc .tti{opacity:.4}.types.cyc .tti.hl{opacity:1;background:var(--tint)}
+.types.cyc .tti{opacity:.4;transition-delay:0s!important}.types.cyc .tti.hl{opacity:1;background:var(--tint)}
 .tk{transition:opacity .5s}.types.cyc .tk{opacity:.22}.types.cyc .tk.hl{opacity:1}
 @media(max-width:700px){.tt{grid-template-columns:minmax(0,1fr)}}
 .endslide{padding:0}
@@ -406,7 +406,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
  <p class="big a" style="--d:2.8s;font-weight:700">Hvert team leverer selvstendig, på felles retning og felles grunnmur.</p>
 </section>
 
-<section class="slide types" data-n="(Ca. 1,5 min.) Når flere team skal jobbe sammen, er det nyttig med et felles språk. Team Topologies, av Skelton og Pais, beskriver fire typer team. Verdistrømteamet er produktteamet vårt: det eier en strøm av verdi helt fram til brukerne, og de fleste team bør være slike. Plattformteamet gir verdistrømteamene selvbetjente verktøy og standardveier, så de slipper å finne opp alt selv. Tilretteleggingsteamet hjelper andre team med ny kompetanse en periode, for eksempel AI, og trekker seg så ut. Undersystemteamet eier en spesielt krevende del som krever dyp spesialistkunnskap. Målet med de tre siste er det samme: å gjøre verdistrømteamene raskere og mer selvstendige.">
+<section class="slide types" data-steps="4" data-n="(Ca. 1,5 min.) Når flere team skal jobbe sammen, er det nyttig med et felles språk. Team Topologies, av Skelton og Pais, beskriver fire typer team. (Klikk) Verdistrømteamet er produktteamet vårt: det eier en strøm av verdi helt fram til brukerne, og de fleste team bør være slike. (Klikk) Plattformteamet gir verdistrømteamene selvbetjente verktøy og standardveier, så de slipper å finne opp alt selv. (Klikk) Tilretteleggingsteamet hjelper andre team med ny kompetanse en periode, for eksempel AI, og trekker seg så ut. (Klikk) Undersystemteamet eier en spesielt krevende del som krever dyp spesialistkunnskap. Målet med de tre siste er det samme: å gjøre verdistrømteamene raskere og mer selvstendige.">
  <h2 class="a">Fire typer produktteam</h2>
  <div class="tt">
   <div class="tt-fig fig a" style="--d:.3s"><svg viewBox="0 0 600 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tre verdistrømteam (A, B og C) i baner, et undersystemteam ved enden av én bane, et tilretteleggingsteam som beveger seg på tvers, og et plattformteam under">
@@ -604,11 +604,12 @@ function endFx(on){if(on===endOn)return;endOn=on;cancelAnimationFrame(eraf);if(!
 
 function hroom(){}
 let ttT=0;const tts=document.querySelector('.types');
-function types(on){clearInterval(ttT);tts.classList.remove('cyc');tts.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(!on||RM)return;let k=-1;const step=()=>{k=(k+1)%4;tts.classList.add('cyc');tts.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',+e.dataset.k===k))};setTimeout(()=>{if(tts.classList.contains('on')){step();ttT=setInterval(step,9400)}},1800)}
+function typeHl(k){tts.classList.toggle('cyc',k>=0);tts.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',+e.dataset.k===k))}
+function types(on){clearInterval(ttT);typeHl(-1)}
 let oT=Infinity,tT=Infinity;
 function cloud(on){if(on===cloudOn)return;cloudOn=on;tT=oT=Infinity;cancelAnimationFrame(raf);if(on){size();cT0=performance.now();RM?frame(performance.now()):raf=requestAnimationFrame(frame)}}
 let step=0,lock=0;
-function setStep(n){step=n;const sl=slides[cur];for(let k=1;k<=4;k++)sl.classList.toggle('s'+k,n>=k);if(sl.classList.contains('cloudslide')){const nw=RM?0:(performance.now()-cT0)/1000;tT=n>=1?(tT===Infinity?nw:tT):Infinity;oT=n>=2?(oT===Infinity?nw:oT):Infinity;if(RM)frame(performance.now())}if(sl.classList.contains('endslide')){if(n>=1)boom();else if(boomAt)unboom()}}
+function setStep(n){step=n;const sl=slides[cur];for(let k=1;k<=4;k++)sl.classList.toggle('s'+k,n>=k);if(sl.classList.contains('types'))typeHl(n-1);if(sl.classList.contains('cloudslide')){const nw=RM?0:(performance.now()-cT0)/1000;tT=n>=1?(tT===Infinity?nw:tT):Infinity;oT=n>=2?(oT===Infinity?nw:oT):Infinity;if(RM)frame(performance.now())}if(sl.classList.contains('endslide')){if(n>=1)boom();else if(boomAt)unboom()}}
 function show(i,st=0){
  cur=i;
  slides.forEach((s,k)=>{s.classList.toggle('on',k===i);if(k!==i)s.classList.remove('s1')});
