@@ -265,7 +265,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
 </section>
 
 <section class="slide" data-steps="1" data-n="(Ca. 1,5 min.) Grovt sagt finnes det to måter å jobbe på. Øverst tradisjonell utvikling. Den finnes i to former: prosjektteamet, som er midlertidig, og utviklingsteamet, som er fast. Begge får ferdig definerte bestillinger og leverer det andre har bestemt: bestilling, krav og analyse, utvikling og test, og så overlevering. Teamet eier oppgaven, og det blir mange overleveringer underveis. (Klikk) Produktteamet er et varig team med mål og ansvar. Det starter med et mål, forstår problemet, leverer, og måler og lærer. Og så går det tilbake til å forstå mer. Teamet eier resultatet, og det blir få overleveringer. Den viktigste forskjellen er eierskap: bare produktteamet eier resultatet, fra problemforståelse til målt effekt.">
- <h2 class="a">To måter å jobbe på</h2>
+ <h2 class="a">Prosjekt og produkt</h2>
  <span class="hint">Klikk for produktteam →</span>
  <div class="fig"><svg viewBox="-2 -2 1204 526" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tradisjonell utvikling: bestilling, krav og analyse, utvikling og test, overlevering. Produktteam: mål, forstå, levere, måle og lære, med sløyfe tilbake til forstå.">
   <g class="pop" style="--d:.2s"><rect x="0" y="0" width="1200" height="196" rx="22" fill="#0E3A31"/></g>
@@ -316,15 +316,15 @@ body.idle .ctl{opacity:0;pointer-events:none}
  </div>
 </section>
 
-<section class="slide dark cloudslide" data-steps="2" data-n="(Ca. 1 min.) Hvem sitter i et slikt team? (Klikk) Se hvordan prikkene samler seg: typisk en produktleder som eier retningen og prioriteringene, en teknisk leder, utviklere, en designer og gjerne noen med data- og AI-kompetanse. Det som binder dem sammen, er et felles mål i midten, ikke en felles oppgaveliste. (Klikk) Så kommer ringen rundt teamet: fagfolk, brukere, drift og plattform. Teamet trenger ikke kunne alt selv, men det må ha tilgang til dem som kan. Etter en stund ser dere at rollene i ytre ring trekkes inn i teamet etter tur: de er ikke faste medlemmer, men hentes inn når teamet trenger dem.">
+<section class="slide dark cloudslide" data-steps="2" data-n="(Ca. 1 min.) Hvem sitter i et slikt team? (Klikk) Se hvordan prikkene samler seg: typisk en produktleder som eier retningen og prioriteringene, en teknisk leder, utviklere, en designer og noen med ansvar for kvalitet og test. Det som binder dem sammen, er et felles mål i midten, ikke en felles oppgaveliste. (Klikk) Så kommer ringen rundt teamet: fagfolk, brukere, drift, plattform og sikkerhet. Teamet trenger ikke kunne alt selv, men det må ha tilgang til dem som kan. Etter en stund ser dere at rollene i ytre ring trekkes inn i teamet etter tur: de er ikke faste medlemmer, men hentes inn når teamet trenger dem.">
  <canvas id="cloudbg" aria-hidden="true"></canvas>
  <div class="cl">
   <div class="cl-txt">
    <h2 class="a" style="color:var(--white)">Hvem er med?</h2>
    <div class="it" id="it1"><span class="bx"></span><div><b>Teamet</b><span>Tverrfaglig, samlet rundt ett felles mål (innerst)</span></div></div>
-   <div class="it" id="it2"><span class="bx" style="border-color:var(--cream)"></span><div><b>Rundt teamet</b><span>Fagfolk, brukere, drift og plattform (ytre ring), trekkes inn når de trengs</span></div></div>
+   <div class="it" id="it2"><span class="bx" style="border-color:var(--cream)"></span><div><b>Rundt teamet</b><span>Fagfolk, brukere, drift, plattform og sikkerhet (ytre ring), trekkes inn når de trengs</span></div></div>
   </div>
-  <div class="cl-fig"><canvas id="cloud" aria-label="Partikkelsky: rollene i teamet samler seg rundt et felles mål, med fagfolk, brukere, drift og plattform i en ytre ring"></canvas></div>
+  <div class="cl-fig"><canvas id="cloud" aria-label="Partikkelsky: rollene i teamet samler seg rundt et felles mål, med fagfolk, brukere, drift, plattform og sikkerhet i en ytre ring"></canvas></div>
  </div>
 </section>
 
@@ -487,8 +487,8 @@ let cur=0;
 const cv=document.getElementById('cloud'),cx2=cv.getContext('2d'),bcv=document.getElementById('cloudbg'),bx2=bcv.getContext('2d'),it1=document.getElementById('it1'),it2=document.getElementById('it2');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let CW=0,CH=0,DPR=1,cloudOn=false,cT0=0,raf=0;
-const team=[['Produktleder',-90],['Teknisk leder',-18],['Utviklere',54],['Data og AI',126],['Designer',198]];
-const outer=[['Fagfolk',-148],['Brukere',-32],['Drift',32],['Plattform',148]];
+const team=[['Produktleder',-90],['Teknisk leder',-18],['Utviklere',54],['QA/Test',126],['Designer',198]];
+const outer=[['Fagfolk',-148],['Brukere',-32],['Drift',32],['Plattform og\nsikkerhet',148]];
 const ringR=()=>{const S=Math.min(CW,CH);return[Math.min(CW*.46,S*.82),S*.44]};
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
@@ -503,7 +503,7 @@ let tNow=0;
 function pos(g,k,th){const S=Math.min(CW,CH),mx=CW*.5,my=CH*.5;if(g==='c'||g==='b')return[mx,my];if(g==='o'){const r=ringR(),a=th!==undefined?th:outer[k][1]*Math.PI/180;return[mx+r[0]*Math.cos(a),my+r[1]*Math.sin(a)]}const a=team[k][1]*Math.PI/180;const w=a+.045*Math.sin(tNow*.55+k*1.7),rr=S*.245*(1+.035*Math.sin(tNow*.8+k*2.3));return[mx+rr*Math.cos(w),my+rr*Math.sin(w)]}
 let BW=0,BH=0;function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);CW=r.width;CH=r.height;cv.width=Math.round(CW*DPR);cv.height=Math.round(CH*DPR);const b=bcv.getBoundingClientRect();BW=b.width;BH=b.height;bcv.width=Math.round(BW*DPR);bcv.height=Math.round(BH*DPR)}
 const cro=new ResizeObserver(()=>{size();if(!cloudOn||RM)frame(performance.now())});cro.observe(cv);
-function pill(t,x,y,fs,al,bg,bd,col){if(al<=0)return;cx2.globalAlpha=al;cx2.font='400 '+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.textBaseline='middle';const w=cx2.measureText(t).width+fs*1.1,h=fs*1.75;cx2.beginPath();cx2.roundRect(x-w/2,y-h/2,w,h,h/2);cx2.fillStyle=bg;cx2.fill();cx2.lineWidth=2;cx2.strokeStyle=bd;cx2.stroke();cx2.fillStyle=col;cx2.fillText(t,x,y+1);cx2.textBaseline='alphabetic';cx2.globalAlpha=1}
+function pill(t,x,y,fs,al,bg,bd,col){if(al<=0)return;cx2.globalAlpha=al;cx2.font='400 '+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.textBaseline='middle';const L=t.split('\n'),lh=fs*1.2,w=Math.max(...L.map(l=>cx2.measureText(l).width))+fs*1.1,h=fs*.55+lh*L.length;cx2.beginPath();cx2.roundRect(x-w/2,y-h/2,w,h,Math.min(h/2,fs*.875));cx2.fillStyle=bg;cx2.fill();cx2.lineWidth=2;cx2.strokeStyle=bd;cx2.stroke();cx2.fillStyle=col;L.forEach((l,i)=>cx2.fillText(l,x,y+1+(i-(L.length-1)/2)*lh));cx2.textBaseline='alphabetic';cx2.globalAlpha=1}
 function label(t,x,y,fs,col,al,bold){cx2.globalAlpha=al;cx2.font=(bold?'700 ':'400 ')+fs+'px Arial,Helvetica,sans-serif';cx2.textAlign='center';cx2.lineWidth=6;cx2.strokeStyle='rgba(0,41,32,.85)';cx2.strokeText(t,x,y);cx2.fillStyle=col;cx2.fillText(t,x,y);cx2.globalAlpha=1}
 function frame(now){
  const t=RM?99:(now-cT0)/1000,S=Math.min(CW,CH);
