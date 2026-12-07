@@ -100,6 +100,10 @@ svg text{font-family:Arial,Helvetica,sans-serif}
 .c-teal{background:var(--bright);color:var(--ink)}
 .c-mint{background:var(--mint);color:var(--ink)}
 .vs .old .quote{color:var(--mint)}
+.wish{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:clamp(13px,1.2vw,17px);color:var(--mint);opacity:.55;max-height:clamp(110px,22vh,210px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.wish li{display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease}
+.wish li::before{content:"";flex:none;width:.8em;height:.8em;border:1.5px solid currentColor;border-radius:3px}
+.on.s1 .wish li{opacity:1;transform:none;transition-delay:calc(.5s + var(--i)*.12s)}
 .frm{--kw:clamp(200px,23vw,380px);--fp:clamp(18px,2.6vw,48px);--rp:clamp(16px,2vw,30px);display:flex;flex-direction:column;gap:clamp(18px,4vh,40px);border:3px dashed rgba(240,234,220,.5);border-radius:28px;padding:var(--fp);background:rgba(240,234,220,.04)}
 .zone{display:grid;grid-template-columns:calc(var(--kw) + var(--rp)) minmax(0,1fr);gap:clamp(14px,2vw,32px);align-items:center}
 .hr-room.zone{grid-template-columns:var(--kw) minmax(0,1fr);background:var(--bright);border-radius:22px;padding:clamp(22px,5vh,56px) var(--rp)}
@@ -178,6 +182,9 @@ svg text{font-family:Arial,Helvetica,sans-serif}
 .on.s1 .step.k1,.on.s2 .step.k2,.on.s3 .step.k3{transform:none}
 .a4{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .on.s4 .a4{opacity:1;transform:none}
+.a3{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.on.s3 .a3{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.on.s4 .a4{transition-delay:var(--d,0s)}
 .step h3{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.1}
 /* 11 */
 .stamp{display:inline-block;font-weight:700;color:var(--teal);transform:rotate(-6deg) scale(2);opacity:0;transition:all .5s cubic-bezier(.3,1.6,.5,1) .4s}
@@ -264,20 +271,19 @@ body.idle .ctl{opacity:0;pointer-events:none}
  </div>
 </section>
 
-<section class="slide" data-steps="1" data-n="(Ca. 1,5 min.) Grovt sagt finnes det to måter å jobbe på. Øverst tradisjonell utvikling. Den finnes i to former: prosjektteamet, som er midlertidig, og utviklingsteamet, som er fast. Begge får ferdig definerte bestillinger og leverer det andre har bestemt: bestilling, krav og analyse, utvikling og test, og så overlevering. Teamet eier oppgaven, og det blir mange overleveringer underveis. (Klikk) Produktteamet er et varig team med mål og ansvar. Det starter med et mål, forstår problemet, leverer, og måler og lærer. Og så går det tilbake til å forstå mer. Teamet eier resultatet, og det blir få overleveringer. Den viktigste forskjellen er eierskap: bare produktteamet eier resultatet, fra problemforståelse til målt effekt.">
+<section class="slide" data-steps="1" data-n="(Ca. 1,5 min.) Grovt sagt finnes det to måter å jobbe på. Øverst tradisjonell utvikling. Den finnes i to former: prosjektteamet, som er midlertidig, og utviklingsteamet, som er fast. Begge får ferdig definerte bestillinger og leverer det andre har bestemt: bestilling, utvikling og test, og så overlevering. Teamet eier leveransen, og det blir mange overleveringer underveis. (Klikk) Produktteamet er et varig team med mål og ansvar. Det starter med et mål, forstår problemet, leverer, og måler og lærer. Og så går det tilbake til å forstå mer. Teamet eier resultatet, og det blir få overleveringer. Den viktigste forskjellen er eierskap: bare produktteamet eier resultatet, fra problemforståelse til målt effekt.">
  <h2 class="a">Prosjekt og produkt</h2>
  <span class="hint">Klikk for produktteam →</span>
- <div class="fig"><svg viewBox="-2 -2 1204 526" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tradisjonell utvikling: bestilling, krav og analyse, utvikling og test, overlevering. Produktteam: mål, forstå, levere, måle og lære, med sløyfe tilbake til forstå.">
+ <div class="fig"><svg viewBox="-2 -2 1204 526" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tradisjonell utvikling: bestilling, utvikling og test, overlevering. Produktteam: mål, forstå, levere, måle og lære, med sløyfe tilbake til forstå.">
   <g class="pop" style="--d:.2s"><rect x="0" y="0" width="1200" height="196" rx="22" fill="#0E3A31"/></g>
   <g class="pop" style="--d:.3s"><text x="30" y="56" font-size="30" font-weight="700" fill="#ffffff">Tradisjonell utvikling</text><text x="370" y="56" font-size="20" fill="#9FB8B0">Prosjektteam eller utviklingsteam</text></g>
   <g font-size="21" font-weight="700" text-anchor="middle">
    <g class="pop" style="--d:0.5s" fill="#ffffff"><rect x="30" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="119.0" y="129">Bestilling</text></g>
-   <g class="pop" style="--d:0.75s" fill="#ffffff"><rect x="246" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="335.0" y="129">Krav og analyse</text></g>
-   <g class="pop" style="--d:1.0s" fill="#ffffff"><rect x="462" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="551.0" y="116">Utvikling</text><text x="551.0" y="142">og test</text></g>
+   <g class="pop" style="--d:0.85s" fill="#ffffff"><rect x="354" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="443" y="116">Utvikling</text><text x="443" y="142">og test</text></g>
    <g class="pop" style="--d:1.25s" fill="#ffffff"><rect x="678" y="86" width="178" height="72" rx="14" fill="#002820" stroke="#9FB8B0" stroke-width="2"/><text x="767.0" y="129">Overlevering</text></g>
   </g>
-  <g class="pop" style="--d:0.65s"><line x1="214" y1="122" x2="232" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M228,115 L238,122 L228,129Z" fill="#9FB8B0"/></g><g class="pop" style="--d:0.90s"><line x1="430" y1="122" x2="448" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M444,115 L454,122 L444,129Z" fill="#9FB8B0"/></g><g class="pop" style="--d:1.15s"><line x1="646" y1="122" x2="664" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M660,115 L670,122 L660,129Z" fill="#9FB8B0"/></g>
-  <g class="pop" style="--d:1.6s"><text x="905" y="118" font-size="34" font-weight="800" fill="#F0EADC">Eier oppgaven</text><text x="905" y="150" font-size="20" fill="#9FB8B0">Mange overleveringer</text></g>
+  <g class="pop" style="--d:0.7s"><line x1="216" y1="122" x2="336" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M334,115 L344,122 L334,129Z" fill="#9FB8B0"/></g><g class="pop" style="--d:1.05s"><line x1="540" y1="122" x2="660" y2="122" stroke="#9FB8B0" stroke-width="3"/><path d="M658,115 L668,122 L658,129Z" fill="#9FB8B0"/></g>
+  <g class="pop" style="--d:1.6s"><text x="905" y="134" font-size="34" font-weight="800" fill="#F0EADC">Eier leveransen</text></g>
 
   <g class="pop1" style="--d:.05s"><rect x="0" y="226" width="1200" height="290" rx="22" fill="rgba(123,239,178,.12)" stroke="#7BEFB2" stroke-width="2"/></g>
   <g class="pop1" style="--d:.15s"><text x="30" y="282" font-size="30" font-weight="700" fill="#7BEFB2">Produktteam</text><text x="232" y="282" font-size="20" fill="#C3F1DA">Varig team med mål og ansvar</text></g>
@@ -291,7 +297,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
   <path d="M767.0,410 V464 H335.0 V422" fill="none" stroke="#7BEFB2" stroke-width="3" stroke-dasharray="1" pathLength="1" class="draw1" style="--d:1.1s"/>
   <path d="M327.0,424 L335.0,412 L343.0,424Z" fill="#7BEFB2" class="pop1" style="--d:1.6s"/>
   <circle r="9" fill="#F0EADC" stroke="#002820" stroke-width="3" class="pop1" style="--d:1.8s"><animateMotion dur="5s" repeatCount="indefinite" path="M335.0,418 H767.0 V464 H335.0 Z"/></circle>
-  <g class="pop1" style="--d:1.3s"><text x="905" y="366" font-size="34" font-weight="800" fill="#7BEFB2">Eier resultatet</text><text x="905" y="398" font-size="20" fill="#C3F1DA">Få overleveringer</text></g>
+  <g class="pop1" style="--d:1.3s"><text x="905" y="384" font-size="34" font-weight="800" fill="#7BEFB2">Eier resultatet</text></g>
  </svg></div>
  <p class="big a1" style="--d:2.2s;font-weight:400"><b style="color:var(--bright)">Den viktigste forskjellen er eierskap:</b> bare produktteamet eier resultatet, fra problemforståelse til målt effekt.</p>
 </section>
@@ -299,11 +305,24 @@ body.idle .ctl{opacity:0;pointer-events:none}
 <section class="slide" data-steps="2" data-n="(Ca. 1,5 min.) (Klikk) Her er kanskje den viktigste forskjellen. Til venstre en bestilling: noen har allerede bestemt løsningen, og teamet skal levere den. (Klikk) Så et mål: teamet får et problem å løse og finner selv ut hvordan. Med et mål kan det beste svaret være å ikke bygge noe nytt i det hele tatt. Kanskje holder det å endre noe som finnes. Den muligheten forsvinner når løsningen er bestilt på forhånd.">
  <h2 class="a">Bestilling eller mål?</h2>
  <div class="vs">
-  <div class="card c-grey old a1" style="--d:0s"><span class="lab">BESTILLING</span><p class="quote">«Lag en ny nettside med 15 funksjoner innen juni.»</p></div>
+  <div class="card c-grey old a1" style="--d:0s"><span class="lab">BESTILLING</span><p class="quote">«Lag en ny nettside med 15 funksjoner innen juni.»</p><ul class="wish" aria-hidden="true"><li style="--i:0">Innlogging med ID-porten</li><li style="--i:1">Bestillingsskjema</li><li style="--i:2">Søk etter pasient</li><li style="--i:3">Kalendervisning</li><li style="--i:4">SMS-varsel</li><li style="--i:5">Adminpanel</li><li style="--i:6">Eksport til Excel</li><li style="--i:7">Rapporter</li><li style="--i:8">…</li></ul></div>
   <div class="arr a2" style="--d:0s" aria-hidden="true">→</div>
-  <div class="card c-teal flip2" style="--d:.35s"><span class="lab">MÅL</span><p class="quote" style="font-weight:600">«Reduser feilbestillinger med 30&nbsp;%»</p></div>
+  <div class="card c-teal flip2" style="--d:.35s;align-self:center"><span class="lab">MÅL</span><p class="quote" style="font-weight:600">«Reduser feilbestillinger med 30&nbsp;%»</p></div>
  </div>
  <p class="big a2" style="--d:1.6s">Med et mål kan svaret også være: <span style="color:var(--teal);font-weight:700">ikke bygg noe nytt.</span></p>
+</section>
+
+<section class="slide" data-steps="4" data-n="(Ca. 1,5 min.) Hvordan jobber teamet med et mål? (Klikk) Det beveger seg hele tiden mellom to rom. I problemrommet, som også kalles utforskning, spør det: løser vi riktig problem? Det betyr å snakke med brukere, se på data og utfordre antakelser. I løsningsrommet, som også kalles utvikling, spør det: hva er den beste løsningen? Det betyr å prototype, utvikle og teste. Poenget er at det er det samme teamet i begge rom. (Klikk) Vær obs på to feller. I problemrommet: analysefella, der teamet utreder så lenge at ingenting blir prøvd ut. I løsningsrommet: byggefella, der teamet bygger før problemet er forstått. Det gode teamet veksler raskt mellom rommene. (Klikk) Det som beskytter mot begge fellene, er en tydelig produktstrategi. Den forteller hvordan produktet skal bidra til virksomhetens overordnede strategi, visjon og mål. Dermed blir det tydelig hva som er verdt å utforske, og når vi vet nok til å begynne å bygge. (Klikk) Det er ikke faser, og det er ingen overlevering mellom dem.">
+ <h2 class="a">Hvordan jobber teamet med mål?</h2>
+ <div class="rooms">
+  <div class="room c-mint a1" style="--d:0s"><h3 class="word">Problemrom</h3><span class="aka">også kalt utforskning</span><p class="quote">Løser vi riktig problem?</p>
+   <div class="trap a2" style="--d:0s"><i>!</i><div><b>Analysefella:</b> å utrede og analysere så lenge at ingenting blir prøvd ut.</div></div></div>
+  <div class="mid2 a1" style="--d:.5s"><strong>samme team</strong><div class="rail"><span class="tok"></span></div></div>
+  <div class="room c-teal a1" style="--d:.25s"><h3 class="word">Løsningsrom</h3><span class="aka">også kalt utvikling</span><p class="quote">Hva er den beste løsningen?</p>
+   <div class="trap a2" style="--d:.4s"><i>!</i><div><b>Byggefella:</b> å bygge løsninger før problemet er forstått.</div></div></div>
+ </div>
+ <div class="shield a3"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1 L22 5 V13 C22 20 17.5 24.5 12 27 C6.5 24.5 2 20 2 13 V5 Z" fill="#7BEFB2"/><path d="M7.5 14 L10.8 17.3 L16.8 10.8" fill="none" stroke="#002820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>En tydelig produktstrategi beskytter mot begge fellene.</b><span>Den viser hvordan produktet skal bidra til virksomhetens overordnede strategi, visjon og mål, og dermed hva som er verdt å utforske og bygge.</span></div></div>
+ <p class="big a4" style="font-weight:700">Ikke faser. Ikke overleveringer. Teamet veksler hele tiden.</p>
 </section>
 
 <section class="slide" data-n="(Ca. 1 min.) Så hva er et produktteam? Kort sagt: et team som eier et problemområde over tid, og som har ansvar og handlingsrom til å løse det. Tre ord er verdt å huske. Tverrfaglig: alle kompetansene som trengs, sitter i samme team. Varig: teamet oppløses ikke når noe er levert. Og eierskap: teamet eier problemet, ikke bare en liste med oppgaver.">
@@ -328,22 +347,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
  </div>
 </section>
 
-<section class="slide" data-n="(Ca. 1,5 min.) Her ser vi forskjellen i tid. Et prosjekt er med fra idé til lansering, og så skjer det en overlevering. Men det meste av livet til en løsning kommer etter lansering: drift, forbedringer og ny innsikt fra brukerne. Produktteamet er med hele veien, og det er der også når løsningen må endres. Det er svaret på spørsmål nummer to: ansvaret varer over tid.">
- <h2 class="a">Ansvar over tid</h2>
- <div class="tl">
-  <span></span>
-  <div class="steps a" style="--d:.2s">
-   <span class="st"><i></i>Idé</span><span class="st"><i></i>Utvikling</span><span class="st key"><i></i>Lansering</span><span class="st"><i></i>Drift</span><span class="st"><i></i>Forbedring</span><span class="st"><i></i>Innsikt</span>
-  </div>
-  <strong class="mid muted">Prosjekt</strong>
-  <div class="track"><div class="bar p1">fra idé til lansering</div><span class="stop a" style="--d:2.2s">overlevering</span></div>
-  <strong class="mid" style="color:var(--teal)">Produktteam</strong>
-  <div class="track"><div class="bar p2">eier hele veien</div></div>
- </div>
- <div class="answer a" style="--d:3.6s"><p class="big" style="font-weight:700">Produktteamet eier løsningen hele veien, også når den må endres.</p></div>
-</section>
-
-<section class="slide" id="hrs" data-n="(Ca. 1,5 min.) Autonomi betyr ikke at teamet kan gjøre hva det vil. Ledelsen setter rammene: strategi, mål, budsjett, sikkerhet og arkitekturprinsipper. Inne i rammen ligger teamets handlingsrom: hvordan problemet løses, hva som gjøres først, den tekniske løsningen og arbeidsformen. Om teamet bruker Scrum eller Kanban, er teamets valg. Kort sagt: ledelsen bestemmer hva og hvorfor, teamet bestemmer hvordan. Med større ansvar følger også større beslutningsrett.">
+<section class="slide" id="hrs" data-n="(Ca. 1,5 min.) Autonomi betyr ikke at teamet kan gjøre hva det vil. Ledelsen setter rammene: strategi, mål, budsjett, sikkerhet og arkitekturprinsipper. Inne i rammen ligger teamets handlingsrom: hvordan problemet løses, hva som gjøres først, den tekniske løsningen og arbeidsformen. Om teamet bruker Scrum eller Kanban, er teamets valg. Kort sagt: ledelsen bestemmer hva og hvorfor, teamet bestemmer hvordan. Med større ansvar følger også større beslutningsrett. Et team som har dette handlingsrommet, er myndiggjort. Det er første trinn. Spørsmålet er hvor langt vi vil gå videre.">
  <h2 class="a">Handlingsrom innenfor rammer</h2>
  <div class="frm a" style="--d:.3s">
   <div class="zone">
@@ -362,19 +366,7 @@ body.idle .ctl{opacity:0;pointer-events:none}
    </div>
   </div>
  </div>
-</section>
-
-<section class="slide" data-steps="2" data-n="(Ca. 1,5 min.) I praksis beveger teamet seg hele tiden mellom to rom. I problemrommet, som også kalles utforskning, spør det: løser vi riktig problem? Det betyr å snakke med brukere, se på data og utfordre antakelser. I løsningsrommet, som også kalles utvikling, spør det: hva er den beste løsningen? Det betyr å prototype, utvikle og teste. Poenget er at det er det samme teamet i begge rom. Det er ikke faser, og det er ingen overlevering mellom dem. (Klikk) Vær obs på to feller. I problemrommet: analysefella, der teamet utreder så lenge at ingenting blir prøvd ut. I løsningsrommet: byggefella, der teamet bygger før problemet er forstått. Det gode teamet veksler raskt mellom rommene. (Klikk) Det som beskytter mot begge fellene, er en tydelig produktstrategi. Den forteller hvordan produktet skal bidra til virksomhetens overordnede strategi, visjon og mål. Dermed blir det tydelig hva som er verdt å utforske, og når vi vet nok til å begynne å bygge.">
- <h2 class="a">Ett team, to rom</h2>
- <div class="rooms">
-  <div class="room c-mint a" style="--d:.3s"><h3 class="word">Problemrom</h3><span class="aka">også kalt utforskning</span><p class="quote">Løser vi riktig problem?</p>
-   <div class="trap a1" style="--d:0s"><i>!</i><div><b>Analysefella:</b> å utrede og analysere så lenge at ingenting blir prøvd ut.</div></div></div>
-  <div class="mid2 a" style="--d:.9s"><strong>samme team</strong><div class="rail"><span class="tok"></span></div></div>
-  <div class="room c-teal a" style="--d:.6s"><h3 class="word">Løsningsrom</h3><span class="aka">også kalt utvikling</span><p class="quote">Hva er den beste løsningen?</p>
-   <div class="trap a1" style="--d:.4s"><i>!</i><div><b>Byggefella:</b> å bygge løsninger før problemet er forstått.</div></div></div>
- </div>
- <div class="shield a2"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1 L22 5 V13 C22 20 17.5 24.5 12 27 C6.5 24.5 2 20 2 13 V5 Z" fill="#7BEFB2"/><path d="M7.5 14 L10.8 17.3 L16.8 10.8" fill="none" stroke="#002820" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>En tydelig produktstrategi beskytter mot begge fellene.</b><span>Den viser hvordan produktet skal bidra til virksomhetens overordnede strategi, visjon og mål, og dermed hva som er verdt å utforske og bygge.</span></div></div>
- <p class="big a" style="--d:2.8s;font-weight:700">Ikke faser. Ikke overleveringer. Teamet veksler hele tiden.</p>
+ <p class="big a" style="--d:3.8s;font-weight:400">Et team med handlingsrom innenfor rammer er <b style="color:var(--bright)">myndiggjort</b>: det har selvbestemmelse.</p>
 </section>
 
 <section class="slide" data-steps="4" data-n="(Ca. 1,5 min.) Hvor mye frihet skal et produktteam ha? Det finnes grader. (Klikk) På nivå 1 er teamet myndiggjort. Det betyr selvbestemmelse: teamet bestemmer selv hvordan problemet løses, men drift og plattform tar seg av driften. (Klikk) På nivå 2 setter teamet selv løsningene i produksjon. (Klikk) På nivå 3 bygger, drifter og forbedrer teamet alt selv. (Klikk) Alle tre er produktteam. Nivå 1 er ikke en dårligere variant. Ofte er det et modenhetsnivå, men noen ganger er det riktig å bli der, for eksempel når felles drift, beredskap og sikkerhet gir den beste helheten.">
